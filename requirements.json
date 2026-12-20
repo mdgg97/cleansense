@@ -1,0 +1,2309 @@
+[
+ {
+  "id": "STK-1",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [],
+  "sec": {
+   "en": "Use",
+   "de": "Nutzung"
+  },
+  "text": {
+   "en": "The system shall detect a person using the WC without any touch.",
+   "de": "Das System muss die Nutzung des WCs berührungslos erkennen."
+  },
+  "note": {
+   "en": "Touchless means hygienic: the core idea of sanitary sensor products.",
+   "de": "Berührungslos heißt hygienisch: die Kernidee von Sanitärsensorik."
+  }
+ },
+ {
+  "id": "STK-2",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [],
+  "sec": {
+   "en": "Use",
+   "de": "Nutzung"
+  },
+  "text": {
+   "en": "The user shall select the water temperature by hand gesture, without touch.",
+   "de": "Der Nutzer soll die Wassertemperatur per Handgeste ohne Berührung wählen können."
+  },
+  "note": {
+   "en": "Faucet or shower temperature selection.",
+   "de": "Temperaturwahl für Armatur oder Dusche."
+  }
+ },
+ {
+  "id": "STK-3",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [],
+  "sec": {
+   "en": "Operation",
+   "de": "Betrieb"
+  },
+  "text": {
+   "en": "The facility manager shall be warned before the drain overflows.",
+   "de": "Der Facility Manager muss gewarnt werden, bevor der Abfluss überläuft."
+  },
+  "note": {
+   "en": "Early warning prevents water damage.",
+   "de": "Frühwarnung verhindert Wasserschäden."
+  }
+ },
+ {
+  "id": "STK-4",
+  "own": "DEV",
+  "st": "Approved",
+  "ver": "Demo",
+  "pri": "Must",
+  "links": [],
+  "sec": {
+   "en": "Operation",
+   "de": "Betrieb"
+  },
+  "text": {
+   "en": "Maintenance staff shall see all events on a PC in real time.",
+   "de": "Das Wartungspersonal muss alle Ereignisse in Echtzeit am PC sehen."
+  },
+  "note": {
+   "en": "A small model of a sensor → gateway → cloud chain.",
+   "de": "Kleines Modell einer Kette Sensor → Gateway → Cloud."
+  }
+ },
+ {
+  "id": "STK-5",
+  "own": "Team",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [],
+  "sec": {
+   "en": "Quality",
+   "de": "Qualität"
+  },
+  "text": {
+   "en": "A faulty or disconnected sensor shall never cause a false use event or a false alarm.",
+   "de": "Ein defekter oder abgezogener Sensor darf nie ein falsches Nutzungsereignis oder einen Fehlalarm auslösen."
+  },
+  "note": {
+   "en": "Reliability. Starting point of the FMEA.",
+   "de": "Zuverlässigkeit. Ausgangspunkt der FMEA."
+  }
+ },
+ {
+  "id": "STK-6",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [],
+  "sec": {
+   "en": "Quality",
+   "de": "Qualität"
+  },
+  "text": {
+   "en": "Every system function shall be verifiable by an automated test.",
+   "de": "Jede Systemfunktion muss durch einen automatisierten Test verifizierbar sein."
+  },
+  "note": {
+   "en": "Testability is designed in from day one.",
+   "de": "Testbarkeit wird von Anfang an eingeplant."
+  }
+ },
+ {
+  "id": "STK-7",
+  "own": "Team",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Should",
+  "links": [],
+  "sec": {
+   "en": "Project",
+   "de": "Projekt"
+  },
+  "text": {
+   "en": "Total hardware cost shall not exceed 35 € including shipping.",
+   "de": "Die Hardwarekosten dürfen inklusive Versand 35 € nicht überschreiten."
+  },
+  "note": {
+   "en": "Budget: about 12 € per person.",
+   "de": "Budget: ca. 12 € pro Person."
+  }
+ },
+ {
+  "id": "SYS-1",
+  "own": "DEV",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-1"
+  ],
+  "sec": {
+   "en": "A · Usage detection",
+   "de": "A · Nutzungserkennung"
+  },
+  "text": {
+   "en": "USE_START shall be sent when the filtered ToF distance stays below 400 mm for at least 1.0 s.",
+   "de": "USE_START muss gesendet werden, wenn der gefilterte ToF-Abstand mindestens 1,0 s unter 400 mm bleibt."
+  },
+  "note": {
+   "en": "The 1 s delay stops a waving hand from counting as use.",
+   "de": "Die Verzögerung von 1 s verhindert, dass eine winkende Hand als Nutzung zählt."
+  }
+ },
+ {
+  "id": "SYS-2",
+  "own": "DEV",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-1"
+  ],
+  "sec": {
+   "en": "A · Usage detection",
+   "de": "A · Nutzungserkennung"
+  },
+  "text": {
+   "en": "USE_END shall be sent when the distance stays above 600 mm for at least 2.0 s (hysteresis 400/600 mm).",
+   "de": "USE_END muss gesendet werden, wenn der Abstand mindestens 2,0 s über 600 mm bleibt (Hysterese 400/600 mm)."
+  },
+  "note": {
+   "en": "Hysteresis prevents event storms at the threshold.",
+   "de": "Die Hysterese verhindert Ereignisfluten an der Schwelle."
+  }
+ },
+ {
+  "id": "SYS-3",
+  "own": "DEV",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "STK-1",
+   "STK-5"
+  ],
+  "sec": {
+   "en": "A · Usage detection",
+   "de": "A · Nutzungserkennung"
+  },
+  "text": {
+   "en": "USE_START shall only be sent if the PIR sensor reported motion within the last 10 s.",
+   "de": "USE_START darf nur gesendet werden, wenn der PIR-Sensor in den letzten 10 s Bewegung gemeldet hat."
+  },
+  "note": {
+   "en": "Sensor fusion: a static object (bucket, box) is not a user.",
+   "de": "Sensorfusion: ein statisches Objekt (Eimer, Karton) ist kein Nutzer."
+  }
+ },
+ {
+  "id": "SYS-4",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "STK-2"
+  ],
+  "sec": {
+   "en": "B · Temperature",
+   "de": "B · Temperatur"
+  },
+  "text": {
+   "en": "A LEFT/RIGHT gesture shall lower/raise the pending level COLD–WARM–HOT by one step, saturating at the ends.",
+   "de": "Eine LINKS/RECHTS-Geste muss die vorläufige Stufe KALT–WARM–HEISS um eine Stufe senken/erhöhen, an den Enden begrenzt."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SYS-5",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "STK-2"
+  ],
+  "sec": {
+   "en": "B · Temperature",
+   "de": "B · Temperatur"
+  },
+  "text": {
+   "en": "An UP gesture shall confirm the pending level and send TEMP_SET within 200 ms.",
+   "de": "Eine HOCH-Geste muss die vorläufige Stufe bestätigen und TEMP_SET innerhalb von 200 ms senden."
+  },
+  "note": {
+   "en": "The confirm step reduces the risk of a misread gesture.",
+   "de": "Der Bestätigungsschritt reduziert das Risiko einer falsch erkannten Geste."
+  }
+ },
+ {
+  "id": "SYS-6",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "STK-2"
+  ],
+  "sec": {
+   "en": "B · Temperature",
+   "de": "B · Temperatur"
+  },
+  "text": {
+   "en": "A pending level not confirmed within 10 s shall be discarded.",
+   "de": "Eine vorläufige Stufe, die nicht innerhalb von 10 s bestätigt wird, muss verworfen werden."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SYS-7",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Demo",
+  "pri": "Could",
+  "links": [
+   "STK-2"
+  ],
+  "sec": {
+   "en": "B · Temperature",
+   "de": "B · Temperatur"
+  },
+  "text": {
+   "en": "The LEDs shall show the level (blue/yellow/red); a pending level shall blink at 2 Hz.",
+   "de": "Die LEDs müssen die Stufe anzeigen (blau/gelb/rot); eine vorläufige Stufe muss mit 2 Hz blinken."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SYS-8",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-3"
+  ],
+  "sec": {
+   "en": "C · Drain",
+   "de": "C · Abfluss"
+  },
+  "text": {
+   "en": "Fill level shall be computed as (empty_mm − d)/(empty_mm − full_mm)·100 % with calibrated empty_mm and full_mm.",
+   "de": "Der Füllstand muss als (empty_mm − d)/(empty_mm − full_mm)·100 % mit kalibrierten Werten berechnet werden."
+  },
+  "note": {
+   "en": "Calibration: empty bottle 250 mm, full 50 mm.",
+   "de": "Kalibrierung: leere Flasche 250 mm, voll 50 mm."
+  }
+ },
+ {
+  "id": "SYS-9",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-3"
+  ],
+  "sec": {
+   "en": "C · Drain",
+   "de": "C · Abfluss"
+  },
+  "text": {
+   "en": "BLOCKAGE shall be sent when the level stays ≥ 70 % for 5 s; BLOCKAGE_CLEAR when it falls to ≤ 50 %.",
+   "de": "BLOCKAGE muss gesendet werden, wenn der Füllstand 5 s lang ≥ 70 % bleibt; BLOCKAGE_CLEAR, wenn er auf ≤ 50 % fällt."
+  },
+  "note": {
+   "en": "A short rise after flushing is not an alarm.",
+   "de": "Ein kurzer Anstieg nach dem Spülen ist kein Alarm."
+  }
+ },
+ {
+  "id": "SYS-10",
+  "own": "DEV",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-4"
+  ],
+  "sec": {
+   "en": "Protocol",
+   "de": "Protokoll"
+  },
+  "text": {
+   "en": "Each event shall be one line <mod>;<seq>;<event>;<value> over USB serial at 115200 baud.",
+   "de": "Jedes Ereignis muss eine Zeile <mod>;<seq>;<event>;<value> über USB-Seriell mit 115200 Baud sein."
+  },
+  "note": {
+   "en": "Readable by humans and machines.",
+   "de": "Für Mensch und Maschine lesbar."
+  }
+ },
+ {
+  "id": "SYS-11",
+  "own": "DEV",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-4"
+  ],
+  "sec": {
+   "en": "Protocol",
+   "de": "Protokoll"
+  },
+  "text": {
+   "en": "seq shall increase by 1 per line and wrap from 65535 to 0.",
+   "de": "seq muss pro Zeile um 1 steigen und von 65535 auf 0 umbrechen."
+  },
+  "note": {
+   "en": "The PC detects lost lines from gaps in seq.",
+   "de": "Der PC erkennt verlorene Zeilen an Lücken in seq."
+  }
+ },
+ {
+  "id": "SYS-12",
+  "own": "DEV",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-4",
+   "STK-5"
+  ],
+  "sec": {
+   "en": "Protocol",
+   "de": "Protokoll"
+  },
+  "text": {
+   "en": "A HEARTBEAT line shall be sent every 10 s ± 1 s.",
+   "de": "Alle 10 s ± 1 s muss eine HEARTBEAT-Zeile gesendet werden."
+  },
+  "note": {
+   "en": "Silence means the device hangs.",
+   "de": "Stille bedeutet, das Gerät hängt."
+  }
+ },
+ {
+  "id": "SYS-13",
+  "own": "Team",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-5"
+  ],
+  "sec": {
+   "en": "Common · Faults",
+   "de": "Gemeinsam · Fehler"
+  },
+  "text": {
+   "en": "A sensor fault (3 failed reads: I2C NACK or 30 ms echo timeout) shall send SENSOR_FAULT within 1 s and suppress that module's normal events.",
+   "de": "Ein Sensorfehler (3 fehlgeschlagene Lesungen: I2C-NACK oder 30 ms Echo-Timeout) muss innerhalb von 1 s SENSOR_FAULT senden und die normalen Ereignisse des Moduls unterdrücken."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SYS-14",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "STK-6"
+  ],
+  "sec": {
+   "en": "Protocol",
+   "de": "Protokoll"
+  },
+  "text": {
+   "en": "The device shall accept PING (→ PONG), STATUS and SIM <mod> <value> commands from the PC.",
+   "de": "Das Gerät muss die Befehle PING (→ PONG), STATUS und SIM <mod> <value> vom PC annehmen."
+  },
+  "note": {
+   "en": "SIM is a test hook: tests without real water.",
+   "de": "SIM ist ein Test-Hook: Tests ohne echtes Wasser."
+  }
+ },
+ {
+  "id": "SYS-15",
+  "own": "DEV",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "STK-5"
+  ],
+  "sec": {
+   "en": "Common · Timing",
+   "de": "Gemeinsam · Timing"
+  },
+  "text": {
+   "en": "The main loop period shall be ≤ 50 ms; no module may block longer than 30 ms.",
+   "de": "Die Hauptschleife muss ≤ 50 ms dauern; kein Modul darf länger als 30 ms blockieren."
+  },
+  "note": {
+   "en": "Cooperative multitasking: no sleep() inside modules.",
+   "de": "Kooperatives Multitasking: kein sleep() in Modulen."
+  }
+ },
+ {
+  "id": "HW-1",
+  "own": "Team",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "STK-6"
+  ],
+  "sec": {
+   "en": "Platform",
+   "de": "Plattform"
+  },
+  "text": {
+   "en": "MCU: ESP32-C3 SuperMini with MicroPython 1.29.",
+   "de": "MCU: ESP32-C3 SuperMini mit MicroPython 1.29."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "HW-2",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "SYS-1",
+   "SYS-4"
+  ],
+  "sec": {
+   "en": "Bus",
+   "de": "Bus"
+  },
+  "text": {
+   "en": "I2C on SDA=GPIO5, SCL=GPIO6 at 100 kHz; VL53L0X at 0x29, APDS-9960 at 0x39.",
+   "de": "I2C an SDA=GPIO5, SCL=GPIO6 mit 100 kHz; VL53L0X auf 0x29, APDS-9960 auf 0x39."
+  },
+  "note": {
+   "en": "Different addresses, one shared bus.",
+   "de": "Verschiedene Adressen, ein gemeinsamer Bus."
+  }
+ },
+ {
+  "id": "HW-3",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "STK-5"
+  ],
+  "sec": {
+   "en": "Power",
+   "de": "Versorgung"
+  },
+  "text": {
+   "en": "VL53L0X and APDS-9960 shall be powered from 3.3 V only.",
+   "de": "VL53L0X und APDS-9960 dürfen nur mit 3,3 V versorgt werden."
+  },
+  "note": {
+   "en": "5 V destroys these sensors.",
+   "de": "5 V zerstört diese Sensoren."
+  }
+ },
+ {
+  "id": "HW-4",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "SYS-8"
+  ],
+  "sec": {
+   "en": "Power",
+   "de": "Versorgung"
+  },
+  "text": {
+   "en": "HC-SR04 runs at 5 V; TRIG=GPIO4, ECHO→GPIO7 through a 1 kΩ/2 kΩ divider (≤ 3.4 V).",
+   "de": "HC-SR04 läuft mit 5 V; TRIG=GPIO4, ECHO→GPIO7 über einen Spannungsteiler 1 kΩ/2 kΩ (≤ 3,4 V)."
+  },
+  "note": {
+   "en": "ESP32-C3 pins are not 5 V tolerant.",
+   "de": "Die Pins des ESP32-C3 sind nicht 5-V-tolerant."
+  }
+ },
+ {
+  "id": "HW-5",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Should",
+  "links": [
+   "SYS-3"
+  ],
+  "sec": {
+   "en": "Sensor",
+   "de": "Sensor"
+  },
+  "text": {
+   "en": "HC-SR501 PIR: 5 V supply, OUT→GPIO3 (3.3 V logic).",
+   "de": "HC-SR501 PIR: 5-V-Versorgung, OUT→GPIO3 (3,3-V-Logik)."
+  },
+  "note": {
+   "en": "Replaces the IR obstacle module (out of stock, CR-001).",
+   "de": "Ersetzt das IR-Hindernismodul (nicht lieferbar, CR-001)."
+  }
+ },
+ {
+  "id": "HW-6",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Could",
+  "links": [
+   "SYS-7"
+  ],
+  "sec": {
+   "en": "Output",
+   "de": "Ausgang"
+  },
+  "text": {
+   "en": "LEDs on GPIO0 (blue), GPIO1 (yellow) and GPIO20 (red) with 220 Ω series resistors.",
+   "de": "LEDs an GPIO0 (blau), GPIO1 (gelb) und GPIO20 (rot) mit 220-Ω-Vorwiderständen."
+  },
+  "note": {
+   "en": "CR-002: red LED moved from GPIO2 (strapping pin) to GPIO20.",
+   "de": "CR-002: rote LED von GPIO2 (Strapping-Pin) auf GPIO20 verlegt."
+  }
+ },
+ {
+  "id": "HW-7",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "STK-5"
+  ],
+  "sec": {
+   "en": "Constraint",
+   "de": "Randbedingung"
+  },
+  "text": {
+   "en": "GPIO2, GPIO8 and GPIO9 (strapping pins) shall not be used for external circuits.",
+   "de": "GPIO2, GPIO8 und GPIO9 (Strapping-Pins) dürfen nicht für externe Schaltungen verwendet werden."
+  },
+  "note": {
+   "en": "They decide the boot mode; GPIO2 and GPIO8 must be high at reset.",
+   "de": "Sie bestimmen den Boot-Modus; GPIO2 und GPIO8 müssen beim Reset high sein."
+  }
+ },
+ {
+  "id": "HW-8",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Should",
+  "links": [
+   "SYS-5"
+  ],
+  "sec": {
+   "en": "Sensor",
+   "de": "Sensor"
+  },
+  "text": {
+   "en": "APDS-9960 INT→GPIO10 with internal pull-up, falling-edge IRQ.",
+   "de": "APDS-9960 INT→GPIO10 mit internem Pull-up, IRQ auf fallende Flanke."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "HW-9",
+  "own": "TE",
+  "st": "Verified",
+  "ver": "Inspection",
+  "pri": "Should",
+  "links": [
+   "STK-7"
+  ],
+  "sec": {
+   "en": "Cost",
+   "de": "Kosten"
+  },
+  "text": {
+   "en": "Bill of materials ≤ 35 € (cart: 33.96 € incl. shipping).",
+   "de": "Stückliste ≤ 35 € (Warenkorb: 33,96 € inkl. Versand)."
+  },
+  "note": {
+   "en": "Berrybase cart, 16 Dec 2026.",
+   "de": "Berrybase-Warenkorb, 16.12.2026."
+  }
+ },
+ {
+  "id": "SWA-1",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-1"
+  ],
+  "sec": {
+   "en": "Read",
+   "de": "Lesen"
+  },
+  "text": {
+   "en": "usage.py shall read the ToF sensor every 50 ms.",
+   "de": "usage.py muss den ToF-Sensor alle 50 ms lesen."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWA-2",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-1",
+   "STK-5"
+  ],
+  "sec": {
+   "en": "Filter",
+   "de": "Filter"
+  },
+  "text": {
+   "en": "A median-of-5 filter shall be applied to the distance.",
+   "de": "Auf den Abstand muss ein Median-Filter über 5 Werte angewendet werden."
+  },
+  "note": {
+   "en": "One spike does not change the decision.",
+   "de": "Ein einzelner Ausreißer ändert die Entscheidung nicht."
+  }
+ },
+ {
+  "id": "SWA-3",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-1",
+   "SYS-2"
+  ],
+  "sec": {
+   "en": "State machine",
+   "de": "Zustandsautomat"
+  },
+  "text": {
+   "en": "States IDLE → CANDIDATE → IN_USE → LEAVING → IDLE implement SYS-1/2.",
+   "de": "Die Zustände IDLE → CANDIDATE → IN_USE → LEAVING → IDLE setzen SYS-1/2 um."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWA-4",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-2"
+  ],
+  "sec": {
+   "en": "Read",
+   "de": "Lesen"
+  },
+  "text": {
+   "en": "An out-of-range reading (≥ 8190 mm) shall be treated as far.",
+   "de": "Ein Messwert außerhalb des Bereichs (≥ 8190 mm) muss als „weit“ gelten."
+  },
+  "note": {
+   "en": "The VL53L0X returns 8190 when nothing is in range.",
+   "de": "Der VL53L0X liefert 8190, wenn nichts im Messbereich ist."
+  }
+ },
+ {
+  "id": "SWA-5",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-3"
+  ],
+  "sec": {
+   "en": "Fusion",
+   "de": "Fusion"
+  },
+  "text": {
+   "en": "PIR activity shall be time-stamped and checked as required by SYS-3.",
+   "de": "PIR-Aktivität muss mit Zeitstempel versehen und gemäß SYS-3 geprüft werden."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWA-6",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-13"
+  ],
+  "sec": {
+   "en": "Fault",
+   "de": "Fehler"
+  },
+  "text": {
+   "en": "3 consecutive I2C errors → state FAULT and SENSOR_FAULT A.",
+   "de": "3 aufeinanderfolgende I2C-Fehler → Zustand FAULT und SENSOR_FAULT A."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWA-7",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "SYS-15"
+  ],
+  "sec": {
+   "en": "Interface",
+   "de": "Schnittstelle"
+  },
+  "text": {
+   "en": "poll(now_ms) shall return a list of events and never call sleep().",
+   "de": "poll(now_ms) muss eine Liste von Ereignissen liefern und darf nie sleep() aufrufen."
+  },
+  "note": {
+   "en": "Common module interface.",
+   "de": "Gemeinsame Modulschnittstelle."
+  }
+ },
+ {
+  "id": "SWB-1",
+  "own": "QA",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-5"
+  ],
+  "sec": {
+   "en": "Read",
+   "de": "Lesen"
+  },
+  "text": {
+   "en": "Gestures are read after an INT falling edge (the IRQ only sets a flag, poll() reads).",
+   "de": "Gesten werden nach einer fallenden INT-Flanke gelesen (der IRQ setzt nur ein Flag, poll() liest)."
+  },
+  "note": {
+   "en": "No I2C inside an interrupt handler.",
+   "de": "Kein I2C im Interrupt-Handler."
+  }
+ },
+ {
+  "id": "SWB-2",
+  "own": "QA",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-4"
+  ],
+  "sec": {
+   "en": "State",
+   "de": "Zustand"
+  },
+  "text": {
+   "en": "Level enum COLD=0, WARM=1, HOT=2; default WARM at boot.",
+   "de": "Stufen COLD=0, WARM=1, HOT=2; nach dem Start WARM."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWB-3",
+  "own": "QA",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-4",
+   "SYS-5",
+   "SYS-6"
+  ],
+  "sec": {
+   "en": "State machine",
+   "de": "Zustandsautomat"
+  },
+  "text": {
+   "en": "A pending state with 10 s timeout implements SYS-4/5/6.",
+   "de": "Ein vorläufiger Zustand mit 10 s Timeout setzt SYS-4/5/6 um."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWB-4",
+  "own": "QA",
+  "st": "Implemented",
+  "ver": "Demo",
+  "pri": "Could",
+  "links": [
+   "SYS-7"
+  ],
+  "sec": {
+   "en": "Output",
+   "de": "Ausgang"
+  },
+  "text": {
+   "en": "LED driver: confirmed = steady, pending = 2 Hz blink.",
+   "de": "LED-Treiber: bestätigt = Dauerlicht, vorläufig = Blinken mit 2 Hz."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWB-5",
+  "own": "QA",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-5"
+  ],
+  "sec": {
+   "en": "Event",
+   "de": "Ereignis"
+  },
+  "text": {
+   "en": "TEMP_SET is sent only on confirm; value = level name.",
+   "de": "TEMP_SET wird nur bei Bestätigung gesendet; Wert = Name der Stufe."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWB-6",
+  "own": "QA",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Could",
+  "links": [
+   "SYS-4"
+  ],
+  "sec": {
+   "en": "Read",
+   "de": "Lesen"
+  },
+  "text": {
+   "en": "NEAR/FAR gestures shall be ignored.",
+   "de": "NEAR/FAR-Gesten müssen ignoriert werden."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWB-7",
+  "own": "QA",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-13"
+  ],
+  "sec": {
+   "en": "Fault",
+   "de": "Fehler"
+  },
+  "text": {
+   "en": "3 failed gesture reads → SENSOR_FAULT B.",
+   "de": "3 fehlgeschlagene Gestenlesungen → SENSOR_FAULT B."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWC-1",
+  "own": "TE",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-8",
+   "SYS-13"
+  ],
+  "sec": {
+   "en": "Read",
+   "de": "Lesen"
+  },
+  "text": {
+   "en": "Ultrasonic measurement every 200 ms; echo timeout 30 ms via time_pulse_us.",
+   "de": "Ultraschallmessung alle 200 ms; Echo-Timeout 30 ms über time_pulse_us."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWC-2",
+  "own": "TE",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-8"
+  ],
+  "sec": {
+   "en": "Calculation",
+   "de": "Berechnung"
+  },
+  "text": {
+   "en": "distance_mm = t_us · 0.343 / 2.",
+   "de": "distance_mm = t_us · 0,343 / 2."
+  },
+  "note": {
+   "en": "Speed of sound 343 m/s, there and back.",
+   "de": "Schallgeschwindigkeit 343 m/s, hin und zurück."
+  }
+ },
+ {
+  "id": "SWC-3",
+  "own": "TE",
+  "st": "Implemented",
+  "ver": "Inspection",
+  "pri": "Should",
+  "links": [
+   "SYS-8"
+  ],
+  "sec": {
+   "en": "Calibration",
+   "de": "Kalibrierung"
+  },
+  "text": {
+   "en": "EMPTY_MM and FULL_MM are kept in config.py.",
+   "de": "EMPTY_MM und FULL_MM stehen in config.py."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWC-4",
+  "own": "TE",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-9"
+  ],
+  "sec": {
+   "en": "State machine",
+   "de": "Zustandsautomat"
+  },
+  "text": {
+   "en": "OK → RISING → BLOCKED with 5 s debounce and 70/50 % hysteresis.",
+   "de": "OK → RISING → BLOCKED mit 5 s Entprellung und 70/50 % Hysterese."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWI-1",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-15"
+  ],
+  "sec": {
+   "en": "Integration",
+   "de": "Integration"
+  },
+  "text": {
+   "en": "main.py calls poll() of A, B, C in a cooperative 50 ms loop (app.py).",
+   "de": "main.py ruft poll() von A, B, C in einer kooperativen 50-ms-Schleife auf (app.py)."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWI-2",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-10",
+   "SYS-11"
+  ],
+  "sec": {
+   "en": "Protocol",
+   "de": "Protokoll"
+  },
+  "text": {
+   "en": "Event encoder with one global seq counter (proto.py).",
+   "de": "Ereignis-Encoder mit einem globalen seq-Zähler (proto.py)."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWI-3",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-12"
+  ],
+  "sec": {
+   "en": "Protocol",
+   "de": "Protokoll"
+  },
+  "text": {
+   "en": "Heartbeat scheduler (10 s).",
+   "de": "Heartbeat-Scheduler (10 s)."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWI-4",
+  "own": "DEV",
+  "st": "Implemented",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-14"
+  ],
+  "sec": {
+   "en": "Protocol",
+   "de": "Protokoll"
+  },
+  "text": {
+   "en": "Non-blocking command parser (select.poll on stdin): PING, STATUS, SIM.",
+   "de": "Nicht blockierender Befehlsparser (select.poll auf stdin): PING, STATUS, SIM."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SWI-5",
+  "own": "QA",
+  "st": "Implemented",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "STK-6"
+  ],
+  "sec": {
+   "en": "Test support",
+   "de": "Testunterstützung"
+  },
+  "text": {
+   "en": "FakeSensor classes let all modules run under CPython/pytest without hardware.",
+   "de": "FakeSensor-Klassen lassen alle Module ohne Hardware unter CPython/pytest laufen."
+  },
+  "note": {
+   "en": "Software-in-the-loop: everyone can test at home, the team has one board.",
+   "de": "Software-in-the-Loop: jeder kann zu Hause testen, das Team hat nur ein Board."
+  }
+ },
+ {
+  "id": "ARC-1",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-15"
+  ],
+  "sec": {
+   "en": "Languages",
+   "de": "Sprachen"
+  },
+  "text": {
+   "en": "The deliverable firmware runs on MicroPython 1.29; every module keeps the non-blocking poll(now) interface.",
+   "de": "Die ausgelieferte Firmware läuft auf MicroPython 1.29; jedes Modul behält die nicht blockierende Schnittstelle poll(now)."
+  },
+  "note": {
+   "en": "Python is the prototyping and integration language: fast to change, easy to test on the PC.",
+   "de": "Python ist die Sprache für Prototyp und Integration: schnell änderbar, am PC leicht testbar."
+  }
+ },
+ {
+  "id": "ARC-2",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SWC-2",
+   "SWC-4"
+  ],
+  "sec": {
+   "en": "Languages",
+   "de": "Sprachen"
+  },
+  "text": {
+   "en": "The drain logic (distance formula, level %, OK/RISING/BLOCKED) shall also exist as a portable C99 library core/c/drain_core.{h,c}: no dynamic memory, no hardware access, stdint types, builds with gcc -std=c99 -Wall -Wextra -Werror.",
+   "de": "Die Abflusslogik (Formel, Füllstand %, OK/RISING/BLOCKED) muss zusätzlich als portable C99-Bibliothek core/c/drain_core.{h,c} vorliegen: kein dynamischer Speicher, kein Hardwarezugriff, stdint-Typen, baut mit gcc -std=c99 -Wall -Wextra -Werror."
+  },
+  "note": {
+   "en": "Embedded C is the most requested skill next to C++ in German embedded job ads. Pure logic only, so it is testable on the PC.",
+   "de": "Embedded C ist neben C++ die meistgefragte Fähigkeit in deutschen Embedded-Stellenanzeigen. Nur Logik, daher am PC testbar."
+  }
+ },
+ {
+  "id": "ARC-3",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SWA-2",
+   "SWA-3"
+  ],
+  "sec": {
+   "en": "Languages",
+   "de": "Sprachen"
+  },
+  "text": {
+   "en": "The usage state machine (median of 5, IDLE/CANDIDATE/IN_USE/LEAVING) shall also exist as C++17 header core/cpp/usage_core.hpp: no heap, no exceptions, no RTTI, constexpr thresholds, enum class states.",
+   "de": "Der Nutzungsautomat (Median aus 5, IDLE/CANDIDATE/IN_USE/LEAVING) muss zusätzlich als C++17-Header core/cpp/usage_core.hpp vorliegen: kein Heap, keine Exceptions, kein RTTI, constexpr-Schwellen, enum-class-Zustände."
+  },
+  "note": {
+   "en": "Embedded C++ subset as used in industry (similar to MISRA/AUTOSAR C++ style rules).",
+   "de": "Embedded-C++-Teilmenge wie in der Industrie üblich (ähnlich MISRA/AUTOSAR-C++-Regeln)."
+  }
+ },
+ {
+  "id": "ARC-4",
+  "own": "QA",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ARC-2",
+   "ARC-3",
+   "SWI-5"
+  ],
+  "sec": {
+   "en": "Languages",
+   "de": "Sprachen"
+  },
+  "text": {
+   "en": "Python, C and C++ implementations shall be fed the same JSON test vectors (tests/vectors/*.json) and shall produce identical event sequences (back-to-back test).",
+   "de": "Python-, C- und C++-Implementierung erhalten dieselben JSON-Testvektoren (tests/vectors/*.json) und müssen identische Ereignisfolgen liefern (Back-to-Back-Test)."
+  },
+  "note": {
+   "en": "One set of test data, three implementations: a classic technique from automotive model-based testing.",
+   "de": "Ein Testdatensatz, drei Implementierungen: klassische Technik aus dem modellbasierten Test im Automotive-Bereich."
+  }
+ },
+ {
+  "id": "ARC-5",
+  "own": "Team",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [],
+  "sec": {
+   "en": "Toolchain",
+   "de": "Toolchain"
+  },
+  "text": {
+   "en": "Only free, open-source tools and libraries shall be used: MicroPython, GCC, CMake, Unity, GoogleTest, pytest, GitHub CLI.",
+   "de": "Es dürfen nur kostenlose Open-Source-Werkzeuge und -Bibliotheken verwendet werden: MicroPython, GCC, CMake, Unity, GoogleTest, pytest, GitHub CLI."
+  },
+  "note": {
+   "en": "Team decision 16.12.2026.",
+   "de": "Teamentscheidung 16.12.2026."
+  }
+ },
+ {
+  "id": "ARC-6",
+  "own": "TE",
+  "st": "Draft",
+  "ver": "Test",
+  "pri": "Could",
+  "links": [
+   "ARC-2"
+  ],
+  "sec": {
+   "en": "Languages",
+   "de": "Sprachen"
+  },
+  "text": {
+   "en": "drain_core shall be compiled as a native .mpy module (architecture rv32imc) and loaded by drain.py on the ESP32-C3 without rebuilding the firmware.",
+   "de": "drain_core muss als natives .mpy-Modul (Architektur rv32imc) gebaut und von drain.py auf dem ESP32-C3 geladen werden, ohne die Firmware neu zu bauen."
+  },
+  "note": {
+   "en": "Stretch goal for S4: the same C code runs on the real target.",
+   "de": "Stretch-Ziel für S4: derselbe C-Code läuft auf dem echten Target."
+  }
+ },
+ {
+  "id": "BLE-1",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-10"
+  ],
+  "sec": {
+   "en": "Bluetooth LE",
+   "de": "Bluetooth LE"
+  },
+  "text": {
+   "en": "The board shall offer a CleanSense GATT service (128-bit UUID) with an events characteristic (notify, same line format as USB), a command characteristic (write) and a firmware version characteristic (read).",
+   "de": "Das Board muss einen CleanSense-GATT-Dienst (128-Bit-UUID) anbieten: Ereignis-Charakteristik (Notify, gleiches Zeilenformat wie USB), Befehls-Charakteristik (Write) und Firmware-Version (Read)."
+  },
+  "note": {
+   "en": "Uses aioble (MIT). Many connected sanitary products talk BLE.",
+   "de": "Nutzt aioble (MIT). Viele vernetzte Sanitärprodukte sprechen BLE."
+  }
+ },
+ {
+  "id": "BLE-2",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "BLE-1",
+   "SYS-10"
+  ],
+  "sec": {
+   "en": "Bluetooth LE",
+   "de": "Bluetooth LE"
+  },
+  "text": {
+   "en": "Every event shall be notified over BLE within 500 ms of the USB line; USB output keeps working at the same time.",
+   "de": "Jedes Ereignis muss innerhalb von 500 ms nach der USB-Zeile per BLE gemeldet werden; die USB-Ausgabe läuft parallel weiter."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "BLE-3",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "BLE-1"
+  ],
+  "sec": {
+   "en": "Bluetooth LE",
+   "de": "Bluetooth LE"
+  },
+  "text": {
+   "en": "After a disconnect the board shall advertise again within 2 s; the 50 ms loop shall not be blocked by BLE.",
+   "de": "Nach einer Trennung muss das Board innerhalb von 2 s wieder advertisen; die 50-ms-Schleife darf durch BLE nicht blockiert werden."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SEC-1",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [],
+  "sec": {
+   "en": "Security (CRA)",
+   "de": "Security (CRA)"
+  },
+  "text": {
+   "en": "No default passwords or keys in code or repository. The per-device key lives in secrets.py, which is listed in .gitignore and created at first setup.",
+   "de": "Keine Standardpasswörter oder Schlüssel in Code oder Repository. Der gerätespezifische Schlüssel liegt in secrets.py, steht in .gitignore und wird bei der Ersteinrichtung erzeugt."
+  },
+  "note": {
+   "en": "EU Cyber Resilience Act applies in full from 11.12.2027.",
+   "de": "Der EU Cyber Resilience Act gilt vollständig ab 11.12.2027."
+  }
+ },
+ {
+  "id": "SEC-2",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SEC-1",
+   "SWI-4"
+  ],
+  "sec": {
+   "en": "Security (CRA)",
+   "de": "Security (CRA)"
+  },
+  "text": {
+   "en": "Commands over BLE shall carry a counter and an HMAC-SHA256 tag (first 8 bytes) made with the device key; a wrong tag or an old counter gives ERR;AUTH and no action.",
+   "de": "Befehle über BLE müssen einen Zähler und ein HMAC-SHA256-Tag (erste 8 Byte) mit dem Geräteschlüssel tragen; falsches Tag oder alter Zähler ergibt ERR;AUTH ohne Aktion."
+  },
+  "note": {
+   "en": "Counter = replay protection.",
+   "de": "Zähler = Schutz vor Wiederholung (Replay)."
+  }
+ },
+ {
+  "id": "SEC-3",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SWI-4"
+  ],
+  "sec": {
+   "en": "Security (CRA)",
+   "de": "Security (CRA)"
+  },
+  "text": {
+   "en": "Every received command shall be validated (≤ 64 bytes, known keyword, valid arguments); invalid input gives ERR;<reason> and never crashes or blocks the loop.",
+   "de": "Jeder empfangene Befehl muss geprüft werden (≤ 64 Byte, bekanntes Schlüsselwort, gültige Argumente); ungültige Eingaben ergeben ERR;<Grund> und führen nie zu Absturz oder blockierter Schleife."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "SEC-4",
+  "own": "QA",
+  "st": "Review",
+  "ver": "Inspection",
+  "pri": "Should",
+  "links": [],
+  "sec": {
+   "en": "Security (CRA)",
+   "de": "Security (CRA)"
+  },
+  "text": {
+   "en": "CI shall generate an SBOM (CycloneDX) and run a secret scan on every push; SECURITY.md describes how to report a vulnerability; STATUS and BLE report the firmware version.",
+   "de": "Die CI muss bei jedem Push eine SBOM (CycloneDX) erzeugen und einen Secret-Scan ausführen; SECURITY.md beschreibt die Meldung von Schwachstellen; STATUS und BLE melden die Firmware-Version."
+  },
+  "note": {
+   "en": "Tools: cyclonedx-py (Apache-2.0), gitleaks (MIT).",
+   "de": "Werkzeuge: cyclonedx-py (Apache-2.0), gitleaks (MIT)."
+  }
+ },
+ {
+  "id": "ML-1",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SWA-1",
+   "SYS-10"
+  ],
+  "sec": {
+   "en": "Edge ML",
+   "de": "Edge ML"
+  },
+  "text": {
+   "en": "A recorder mode (command REC ON/OFF) shall stream raw features over USB: time, distance, PIR, and per visit dwell time, minimum distance and PIR count; tools/record.py saves them as CSV.",
+   "de": "Ein Aufzeichnungsmodus (Befehl REC ON/OFF) muss Rohdaten per USB senden: Zeit, Abstand, PIR sowie je Besuch Verweildauer, minimaler Abstand und PIR-Anzahl; tools/record.py speichert sie als CSV."
+  },
+  "note": {
+   "en": "Real data for tests and for the model.",
+   "de": "Echte Daten für Tests und Modell."
+  }
+ },
+ {
+  "id": "ML-2",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ML-1",
+   "SWA-3"
+  ],
+  "sec": {
+   "en": "Edge ML",
+   "de": "Edge ML"
+  },
+  "text": {
+   "en": "A decision tree (depth ≤ 4, scikit-learn) shall classify each visit as USE, PASS_BY or CLEANING with ≥ 90 % accuracy on a held-out test set of ≥ 60 labelled visits.",
+   "de": "Ein Entscheidungsbaum (Tiefe ≤ 4, scikit-learn) muss jeden Besuch als USE, PASS_BY oder CLEANING klassifizieren, mit ≥ 90 % Genauigkeit auf einem zurückgehaltenen Testset von ≥ 60 gelabelten Besuchen."
+  },
+  "note": {
+   "en": "Edge AI in its simplest, explainable form.",
+   "de": "Edge AI in der einfachsten, erklärbaren Form."
+  }
+ },
+ {
+  "id": "ML-3",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ML-2",
+   "ARC-2"
+  ],
+  "sec": {
+   "en": "Edge ML",
+   "de": "Edge ML"
+  },
+  "text": {
+   "en": "The trained tree shall be exported to C (emlearn) and to MicroPython; both give identical classes on the test set, and inference on the board takes < 5 ms.",
+   "de": "Der trainierte Baum muss nach C (emlearn) und MicroPython exportiert werden; beide liefern auf dem Testset identische Klassen, die Inferenz auf dem Board dauert < 5 ms."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-01",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-1",
+   "SWA-3",
+   "SWA-1"
+  ],
+  "sec": {
+   "en": "A · SIL",
+   "de": "A · SIL"
+  },
+  "text": {
+   "en": "Motion, hand at 300 mm for 1.5 s → exactly one USE_START.",
+   "de": "Bewegung, Hand 1,5 s bei 300 mm → genau ein USE_START."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-02",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-1"
+  ],
+  "sec": {
+   "en": "A · SIL",
+   "de": "A · SIL"
+  },
+  "text": {
+   "en": "Hand at 300 mm for 0.8 s → no USE_START (boundary value below 1.0 s).",
+   "de": "Hand 0,8 s bei 300 mm → kein USE_START (Grenzwert unter 1,0 s)."
+  },
+  "note": {
+   "en": "Boundary value analysis.",
+   "de": "Grenzwertanalyse."
+  }
+ },
+ {
+  "id": "TC-03",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-2",
+   "SWA-3"
+  ],
+  "sec": {
+   "en": "A · SIL",
+   "de": "A · SIL"
+  },
+  "text": {
+   "en": "In use, distance 500 mm for 3 s → stays IN_USE, no USE_END.",
+   "de": "In Nutzung, 3 s bei 500 mm → bleibt IN_USE, kein USE_END."
+  },
+  "note": {
+   "en": "Hysteresis band.",
+   "de": "Hysterese-Band."
+  }
+ },
+ {
+  "id": "TC-04",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-2"
+  ],
+  "sec": {
+   "en": "A · SIL",
+   "de": "A · SIL"
+  },
+  "text": {
+   "en": "In use, distance 900 mm for 2.5 s → USE_END.",
+   "de": "In Nutzung, 2,5 s bei 900 mm → USE_END."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-05",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-3",
+   "SWA-5"
+  ],
+  "sec": {
+   "en": "A · SIL",
+   "de": "A · SIL"
+  },
+  "text": {
+   "en": "Static object at 300 mm, no PIR motion, 3 s → no USE_START.",
+   "de": "Statisches Objekt bei 300 mm, keine PIR-Bewegung, 3 s → kein USE_START."
+  },
+  "note": {
+   "en": "Suspect after CR-001, re-run.",
+   "de": "Nach CR-001 verdächtig, erneut ausführen."
+  }
+ },
+ {
+  "id": "TC-06",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-13",
+   "SWA-6"
+  ],
+  "sec": {
+   "en": "Fault injection",
+   "de": "Fehlerinjektion"
+  },
+  "text": {
+   "en": "ToF disconnected → SENSOR_FAULT A within 1 s, no USE_START.",
+   "de": "ToF abgezogen → SENSOR_FAULT A innerhalb 1 s, kein USE_START."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-07",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-4",
+   "SYS-5",
+   "SWB-3",
+   "SWB-1",
+   "SWB-2",
+   "SWB-5"
+  ],
+  "sec": {
+   "en": "B · SIL",
+   "de": "B · SIL"
+  },
+  "text": {
+   "en": "From WARM: RIGHT, RIGHT, UP → TEMP_SET;HOT (saturates).",
+   "de": "Ab WARM: RECHTS, RECHTS, HOCH → TEMP_SET;HOT (begrenzt)."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-08",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-6",
+   "SWB-3"
+  ],
+  "sec": {
+   "en": "B · SIL",
+   "de": "B · SIL"
+  },
+  "text": {
+   "en": "LEFT, then wait 11 s → no TEMP_SET, level stays WARM.",
+   "de": "LINKS, dann 11 s warten → kein TEMP_SET, Stufe bleibt WARM."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-09",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Demo",
+  "pri": "Could",
+  "links": [
+   "SYS-7",
+   "SWB-4"
+  ],
+  "sec": {
+   "en": "B · HIL",
+   "de": "B · HIL"
+  },
+  "text": {
+   "en": "Pending LED blinks at 2 Hz (slow-motion phone video).",
+   "de": "Vorläufige LED blinkt mit 2 Hz (Zeitlupenvideo mit dem Handy)."
+  },
+  "note": {
+   "en": "Needs the real board.",
+   "de": "Braucht das echte Board."
+  }
+ },
+ {
+  "id": "TC-10",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-8",
+   "SYS-9"
+  ],
+  "sec": {
+   "en": "C · SIL",
+   "de": "C · SIL"
+  },
+  "text": {
+   "en": "Level 75 % held 6 s → BLOCKAGE.",
+   "de": "Füllstand 75 % für 6 s → BLOCKAGE."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-11",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-9",
+   "SWC-4"
+  ],
+  "sec": {
+   "en": "C · SIL",
+   "de": "C · SIL"
+  },
+  "text": {
+   "en": "Level 75 % for 3 s, then 40 % → no BLOCKAGE (debounce).",
+   "de": "Füllstand 3 s bei 75 %, dann 40 % → kein BLOCKAGE (Entprellung)."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-12",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-9"
+  ],
+  "sec": {
+   "en": "C · SIL",
+   "de": "C · SIL"
+  },
+  "text": {
+   "en": "After BLOCKAGE: 60 % → still blocked; 45 % → BLOCKAGE_CLEAR.",
+   "de": "Nach BLOCKAGE: 60 % → weiter blockiert; 45 % → BLOCKAGE_CLEAR."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-13",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-13",
+   "SWC-1"
+  ],
+  "sec": {
+   "en": "Fault injection",
+   "de": "Fehlerinjektion"
+  },
+  "text": {
+   "en": "ECHO disconnected → SENSOR_FAULT C within 1 s.",
+   "de": "ECHO abgezogen → SENSOR_FAULT C innerhalb 1 s."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-14",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-10",
+   "SYS-11",
+   "SWI-2"
+  ],
+  "sec": {
+   "en": "Protocol · SIL",
+   "de": "Protokoll · SIL"
+  },
+  "text": {
+   "en": "60 s with activity: every line matches the format and seq has no gaps.",
+   "de": "60 s mit Aktivität: jede Zeile passt zum Format, seq ohne Lücken."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-15",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-12",
+   "SWI-3"
+  ],
+  "sec": {
+   "en": "Protocol · SIL",
+   "de": "Protokoll · SIL"
+  },
+  "text": {
+   "en": "60 s idle: HEARTBEAT interval 10 s ± 1 s.",
+   "de": "60 s Leerlauf: HEARTBEAT-Abstand 10 s ± 1 s."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-16",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SYS-14",
+   "SWI-4"
+  ],
+  "sec": {
+   "en": "Protocol · SIL",
+   "de": "Protokoll · SIL"
+  },
+  "text": {
+   "en": "PING → PONG; SIM C 80 for 6 s → BLOCKAGE; STATUS; unknown command → ERR.",
+   "de": "PING → PONG; SIM C 80 für 6 s → BLOCKAGE; STATUS; unbekannter Befehl → ERR."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-17",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SYS-15",
+   "SWI-1",
+   "SWA-7"
+  ],
+  "sec": {
+   "en": "Timing · HIL",
+   "de": "Timing · HIL"
+  },
+  "text": {
+   "en": "Log the loop time on the real board for 5 min: max ≤ 50 ms.",
+   "de": "Schleifenzeit 5 min auf dem echten Board loggen: max ≤ 50 ms."
+  },
+  "note": {
+   "en": "Needs the real board.",
+   "de": "Braucht das echte Board."
+  }
+ },
+ {
+  "id": "TC-18",
+  "own": "TE",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "HW-2",
+   "HW-3",
+   "HW-4",
+   "HW-5",
+   "HW-6",
+   "HW-7",
+   "HW-8",
+   "HW-1"
+  ],
+  "sec": {
+   "en": "Hardware",
+   "de": "Hardware"
+  },
+  "text": {
+   "en": "Inspect wiring against the pin table; measure GPIO7 ≤ 3.4 V.",
+   "de": "Verdrahtung mit der Pintabelle prüfen; an GPIO7 ≤ 3,4 V messen."
+  },
+  "note": {
+   "en": "Multimeter.",
+   "de": "Multimeter."
+  }
+ },
+ {
+  "id": "TC-19",
+  "own": "TE",
+  "st": "Verified",
+  "ver": "Inspection",
+  "pri": "Should",
+  "links": [
+   "HW-9"
+  ],
+  "sec": {
+   "en": "Project",
+   "de": "Projekt"
+  },
+  "text": {
+   "en": "Check the order total ≤ 35 €.",
+   "de": "Bestellsumme ≤ 35 € prüfen."
+  },
+  "note": {
+   "en": "33.96 €.",
+   "de": "33,96 €."
+  }
+ },
+ {
+  "id": "TC-20",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SWA-2",
+   "SWA-4",
+   "SWB-6",
+   "SWB-7",
+   "SWC-2",
+   "SWI-5",
+   "SWC-3",
+   "ARC-1"
+  ],
+  "sec": {
+   "en": "Unit · PC",
+   "de": "Unit · PC"
+  },
+  "text": {
+   "en": "pytest unit tests with FakeSensor for filter, range, gestures, formula and faults.",
+   "de": "pytest-Unit-Tests mit FakeSensor für Filter, Messbereich, Gesten, Formel und Fehler."
+  },
+  "note": {
+   "en": "Runs in GitHub Actions on every push.",
+   "de": "Läuft bei jedem Push in GitHub Actions."
+  }
+ },
+ {
+  "id": "TC-21",
+  "own": "TE",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ARC-2",
+   "SWC-2",
+   "SWC-4"
+  ],
+  "sec": {
+   "en": "Unit · PC",
+   "de": "Unit · PC"
+  },
+  "text": {
+   "en": "Unity unit tests for drain_core on the PC (gcc, CMake) in CI: formula, level clamp 0–100 %, 5 s debounce, 70/50 % hysteresis, uint32 tick wrap.",
+   "de": "Unity-Unit-Tests für drain_core am PC (gcc, CMake) in der CI: Formel, Begrenzung 0–100 %, 5 s Entprellung, 70/50 %-Hysterese, uint32-Tick-Überlauf."
+  },
+  "note": {
+   "en": "Unity (MIT) is the standard C test framework for embedded.",
+   "de": "Unity (MIT) ist das Standard-C-Testframework für Embedded."
+  }
+ },
+ {
+  "id": "TC-22",
+  "own": "DEV",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ARC-3",
+   "SWA-2",
+   "SWA-3"
+  ],
+  "sec": {
+   "en": "Unit · PC",
+   "de": "Unit · PC"
+  },
+  "text": {
+   "en": "GoogleTest unit tests for usage_core on the PC in CI: median, thresholds 400/600 mm, 1 s / 2 s timing, out-of-range 8190.",
+   "de": "GoogleTest-Unit-Tests für usage_core am PC in der CI: Median, Schwellen 400/600 mm, Zeiten 1 s / 2 s, Messbereich 8190."
+  },
+  "note": {
+   "en": "GoogleTest (BSD-3) is the most common C++ test framework.",
+   "de": "GoogleTest (BSD-3) ist das verbreitetste C++-Testframework."
+  }
+ },
+ {
+  "id": "TC-23",
+  "own": "QA",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ARC-4",
+   "ARC-1"
+  ],
+  "sec": {
+   "en": "Back-to-back · PC",
+   "de": "Back-to-Back · PC"
+  },
+  "text": {
+   "en": "Back-to-back: each vector file runs through the Python module, the C library and the C++ header; event lists must match exactly.",
+   "de": "Back-to-Back: jede Vektordatei läuft durch Python-Modul, C-Bibliothek und C++-Header; die Ereignislisten müssen exakt übereinstimmen."
+  },
+  "note": {
+   "en": "A mismatch shows which implementation deviates from the requirement.",
+   "de": "Eine Abweichung zeigt, welche Implementierung von der Anforderung abweicht."
+  }
+ },
+ {
+  "id": "TC-24",
+  "own": "QA",
+  "st": "Approved",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "ARC-5"
+  ],
+  "sec": {
+   "en": "Review",
+   "de": "Review"
+  },
+  "text": {
+   "en": "Inspection: every tool and library in README, CI and requirements-dev.txt has an OSI-approved licence.",
+   "de": "Inspektion: jedes Werkzeug und jede Bibliothek in README, CI und requirements-dev.txt hat eine OSI-anerkannte Lizenz."
+  },
+  "note": {
+   "en": "Repeated at each baseline.",
+   "de": "Wird bei jeder Baseline wiederholt."
+  }
+ },
+ {
+  "id": "TC-25",
+  "own": "TE",
+  "st": "Draft",
+  "ver": "Test",
+  "pri": "Could",
+  "links": [
+   "ARC-6"
+  ],
+  "sec": {
+   "en": "HIL",
+   "de": "HIL"
+  },
+  "text": {
+   "en": "HIL: drain.py with the native drain_core.mpy and with the pure Python logic gives the same events for empty, rising and blocked bottle.",
+   "de": "HIL: drain.py mit nativem drain_core.mpy und mit reiner Python-Logik liefert dieselben Ereignisse für leere, steigende und verstopfte Flasche."
+  },
+  "note": {
+   "en": "Also compare loop time (TC-17).",
+   "de": "Zusätzlich Schleifenzeit vergleichen (TC-17)."
+  }
+ },
+ {
+  "id": "TC-26",
+  "own": "TE",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "BLE-1",
+   "BLE-2"
+  ],
+  "sec": {
+   "en": "HIL · BLE",
+   "de": "HIL · BLE"
+  },
+  "text": {
+   "en": "HIL with a bleak (MIT) client on the PC: service and characteristics found, firmware version readable, 20 events arrive with ≤ 500 ms delay and the same content as USB.",
+   "de": "HIL mit bleak-Client (MIT) am PC: Dienst und Charakteristiken gefunden, Firmware-Version lesbar, 20 Ereignisse kommen mit ≤ 500 ms Verzögerung und gleichem Inhalt wie über USB."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-27",
+  "own": "TE",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "BLE-3"
+  ],
+  "sec": {
+   "en": "HIL · BLE",
+   "de": "HIL · BLE"
+  },
+  "text": {
+   "en": "Disconnect 10 times: advertising restarts within 2 s each time, loop time stays < 50 ms (TC-17 method).",
+   "de": "10-mal trennen: Advertising startet jedes Mal innerhalb von 2 s neu, Schleifenzeit bleibt < 50 ms (Methode TC-17)."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-28",
+  "own": "TE",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "SEC-2"
+  ],
+  "sec": {
+   "en": "Security",
+   "de": "Security"
+  },
+  "text": {
+   "en": "Negative tests: wrong tag, missing tag, replayed counter, wrong key → ERR;AUTH and no state change; valid command → OK.",
+   "de": "Negativtests: falsches Tag, fehlendes Tag, wiederholter Zähler, falscher Schlüssel → ERR;AUTH ohne Zustandsänderung; gültiger Befehl → OK."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-29",
+  "own": "QA",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Must",
+  "links": [
+   "SEC-3"
+  ],
+  "sec": {
+   "en": "Security",
+   "de": "Security"
+  },
+  "text": {
+   "en": "Fuzz test: 1000 random and boundary frames (0, 64, 65, 1000 bytes, non-UTF-8) via USB and BLE; no crash, no reboot, HEARTBEAT continues.",
+   "de": "Fuzz-Test: 1000 zufällige und Grenzwert-Frames (0, 64, 65, 1000 Byte, kein UTF-8) über USB und BLE; kein Absturz, kein Neustart, HEARTBEAT läuft weiter."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-30",
+  "own": "QA",
+  "st": "Review",
+  "ver": "Inspection",
+  "pri": "Must",
+  "links": [
+   "SEC-1",
+   "SEC-4"
+  ],
+  "sec": {
+   "en": "Security",
+   "de": "Security"
+  },
+  "text": {
+   "en": "CI inspection: gitleaks finds no secret, SBOM artifact exists, SECURITY.md present, STATUS shows the version.",
+   "de": "CI-Inspektion: gitleaks findet kein Geheimnis, SBOM-Artefakt vorhanden, SECURITY.md vorhanden, STATUS zeigt die Version."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-31",
+  "own": "TE",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ML-1",
+   "ML-2"
+  ],
+  "sec": {
+   "en": "ML",
+   "de": "ML"
+  },
+  "text": {
+   "en": "Recorded and labelled dataset (≥ 200 visits, 3 classes, by 3 people); accuracy and confusion matrix on the held-out 30 % are reported in CI.",
+   "de": "Aufgezeichneter, gelabelter Datensatz (≥ 200 Besuche, 3 Klassen, von 3 Personen); Genauigkeit und Konfusionsmatrix auf den zurückgehaltenen 30 % werden in der CI berichtet."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-32",
+  "own": "QA",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ML-3"
+  ],
+  "sec": {
+   "en": "ML · back-to-back",
+   "de": "ML · Back-to-Back"
+  },
+  "text": {
+   "en": "Back-to-back: C model and MicroPython model give the same class for every test-set row.",
+   "de": "Back-to-Back: C-Modell und MicroPython-Modell liefern für jede Testset-Zeile dieselbe Klasse."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ },
+ {
+  "id": "TC-33",
+  "own": "QA",
+  "st": "Review",
+  "ver": "Test",
+  "pri": "Should",
+  "links": [
+   "ML-3"
+  ],
+  "sec": {
+   "en": "HIL",
+   "de": "HIL"
+  },
+  "text": {
+   "en": "HIL: 100 inferences on the board, maximum time < 5 ms, measured with ticks_us.",
+   "de": "HIL: 100 Inferenzen auf dem Board, maximale Zeit < 5 ms, gemessen mit ticks_us."
+  },
+  "note": {
+   "en": "",
+   "de": ""
+  }
+ }
+]
