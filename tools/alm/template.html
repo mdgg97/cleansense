@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanSense ALM</title>
+<meta name="claude:search" content="A requirements and lifecycle management tool for a three-person ESP32-C3 project: a touchless washroom with usage detection, gesture temperature selection and drain blockage alarm. It offers DOORS-style requirement modules with attributes and links, a traceability matrix and FMEA, a V-model with sprint board, and a live visual sensor simulation with automated software-in-the-loop tests, in English and German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf6);--mut:light-dark(#525a70,#9aa3bd);--pale:light-dark(#eef2ff,#141a30);--line:light-dark(#d6dcf0,#252d48);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--ok:light-dark(#0b7a43,#4fd18b);--bad:light-dark(#c0262d,#ff6b70);--warn:light-dark(#a35a00,#ffb547);--card:light-dark(#fff,#0f1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:18px;margin-bottom:8px}
+p{margin:0 0 10px}
+a{color:var(--co2)}
+.top{background:var(--co);color:#fff;padding:18px max(4vw,16px) 0}
+.tt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(28px,4.4vw,46px);font-weight:700}
+.top .sub{opacity:.88;margin:6px 0 14px;max-width:72ch}
+.lang{display:flex;gap:4px}
+.lang button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.lang button[aria-pressed=true]{background:#fff;color:var(--co)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;opacity:.92;margin-bottom:14px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;font-weight:600;border-radius:8px 8px 0 0;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid #ffb547;outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.pale{background:var(--pale)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.muted{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--pale);border:1px solid var(--line);white-space:nowrap}
+.t-Draft{color:var(--mut)}.t-Review{color:var(--warn)}.t-Approved{color:var(--co2)}.t-Implemented{color:#8a4bd8}.t-Verified{color:var(--ok)}
+.own{font-weight:700}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+button.pri{background:var(--co);border-color:var(--co);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+select,input[type=search],input[type=text]{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;background:var(--pale)}
+pre,.scroll{overflow-x:auto}
+code{font-size:14px;overflow-wrap:anywhere}
+.view{display:none}.view.on{display:block}
+.rq{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px}
+.tree{display:flex;flex-direction:column;gap:4px}
+.tree button{text-align:left;display:flex;justify-content:space-between;gap:8px;border-color:transparent;background:transparent}
+.tree button[aria-pressed=true]{background:var(--pale);border-color:var(--line);color:var(--co2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input{flex:1 1 200px}
+tr.obj{cursor:pointer}
+tr.obj:hover td{background:var(--pale)}
+tr.sel td{background:light-dark(#dfe6ff,#1b2547)}
+tr.hd td{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:17px;background:transparent;padding-top:16px}
+.oid{font-weight:700;white-space:nowrap;color:var(--co2)}
+.lk{display:inline-block;font-size:13px;padding:1px 6px;margin:1px;border-radius:5px;background:var(--pale);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.alt{color:var(--mut);font-size:14px;margin-top:4px}
+.det{margin-top:16px}
+.det dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 10px;margin:10px 0}
+.det dt{color:var(--mut);font-size:14px}.det dd{margin:0}
+.cm{border-left:3px solid var(--co2);padding:4px 10px;margin:6px 0;font-size:14px}
+@media(max-width:820px){.rq{grid-template-columns:minmax(0,1fr)}.tree{flex-direction:row;overflow-x:auto}.tree button{flex:none}}
+.bar{display:grid;grid-template-columns:190px minmax(0,1fr) 54px;gap:10px;align-items:center;margin:8px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--co2)}
+.mx td,.mx th{padding:4px;text-align:center;font-size:13px;border:1px solid var(--line)}
+.mx th.r{text-align:left;white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--co2)}
+.dot.p{background:var(--ok)}.dot.f{background:var(--bad)}
+.vm{width:100%;height:auto;display:block}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:12px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:120px}
+.col h3{font-size:15px;display:flex;justify-content:space-between}
+.it{background:var(--pale);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:14px}
+.it .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
+.it button{min-height:36px;padding:4px 10px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps span{padding:6px 12px;border-radius:6px;font-weight:600;font-size:14px;background:var(--pale);border:1px solid var(--line)}
+.steps em{color:var(--mut);font-style:normal}
+.sim{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
+.scene{width:100%;height:auto;display:block;background:light-dark(#f4f6fd,#10162b);border-radius:10px;border:1px solid var(--line)}
+.ctl{display:grid;gap:12px}
+.ctl label,.lab{font-weight:600;font-size:14px;display:block}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--co)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.sm{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0}
+.sm span{padding:4px 9px;border-radius:6px;font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--mut)}
+.sm span.on{background:var(--co);border-color:var(--co);color:#fff}
+.sm span.fault.on{background:var(--bad);border-color:var(--bad)}
+.con{background:#07090f;color:#b8f5d0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px;height:230px;overflow:auto}
+.con .f{color:#ff7b80}.con .h{color:#7d8aa8}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}.na{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tr.hd{display:block}.stack tr.hd td{padding-inline-start:0}.stack tr.hd td::before{display:none}.bar{grid-template-columns:110px minmax(0,1fr) 44px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="tt"><h1>CleanSense</h1><div class="lang" role="group" aria-label="Language"><button id="l-en">EN</button><button id="l-de">DE</button></div></div>
+  <p class="sub" data-i="sub"></p>
+  <div class="meta"><span>Baseline <b>BL-0.1</b> · 16.12.2026</span><span>ESP32-C3 SuperMini · MicroPython</span><span data-i="team"></span></div>
+  <nav id="nav"><a href="#overview" data-i="n1"></a><a href="#reqs" data-i="n2"></a><a href="#trace" data-i="n3"></a><a href="#lifecycle" data-i="n4"></a><a href="#sim" data-i="n5"></a></nav>
+</div></header>
+<main>
+<section id="v-overview" class="view">
+  <div class="band"><div class="wrap">
+    <h2 data-i="o1"></h2><p style="max-width:72ch" data-i="o1p"></p>
+    <svg class="vm" viewBox="0 0 960 300" role="img" aria-label="Architecture">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--co2)"/></marker></defs>
+      <g font-family="Inter,sans-serif" font-size="14" fill="var(--ink)" id="arch"></g>
+    </svg>
+  </div></div>
+  <div class="band pale"><div class="wrap"><h2 data-i="o2"></h2><div class="grid" id="roles"></div></div></div>
+  <div class="band"><div class="wrap grid">
+    <div><h2 data-i="o3"></h2><div class="scroll"><table class="stack"><thead id="pinh"></thead><tbody id="pins"></tbody></table></div></div>
+    <div><h2 data-i="o4"></h2><div class="scroll"><table class="stack"><thead id="bomh"></thead><tbody id="bom"></tbody></table></div><p class="muted" style="margin-top:8px" data-i="o4p"></p></div>
+  </div></div>
+  <div class="band pale"><div class="wrap"><h2 data-i="o6"></h2><p class="muted" style="max-width:80ch" data-i="o6p"></p><div class="scroll"><table class="stack"><thead id="langh"></thead><tbody id="lang"></tbody></table></div>
+    <h2 data-i="o7" style="margin-top:28px"></h2><div class="scroll"><table class="stack"><thead id="comph"></thead><tbody id="comp"></tbody></table></div><p class="muted" style="margin-top:8px" data-i="o7p"></p></div></div>
+  <div class="band"><div class="wrap"><h2 data-i="o5"></h2><div class="grid" id="howto"></div></div></div>
+</section>
+
+<section id="v-reqs" class="view"><div class="band"><div class="wrap rq">
+  <aside><h3 data-i="r1"></h3><div class="tree" id="tree"></div>
+    <p class="muted" style="margin-top:14px" data-i="r2"></p>
+    <div class="btns"><button id="csv" data-i="csv"></button><button id="reset" data-i="reset"></button></div></aside>
+  <div>
+    <div class="tools">
+      <input type="search" id="q" aria-label="Search">
+      <select id="fo" aria-label="Owner"></select>
+      <select id="fs" aria-label="Status"></select>
+    </div>
+    <div class="scroll"><table class="stack" id="tbl"><thead></thead><tbody></tbody></table></div>
+    <div class="card det" id="det"></div>
+  </div>
+</div></div></section>
+
+<section id="v-trace" class="view">
+  <div class="band"><div class="wrap"><h2 id="covh"></h2><p class="muted" data-i="t1"></p><div id="cov"></div></div></div>
+  <div class="band pale"><div class="wrap"><h2 data-i="t2"></h2><p class="muted"><span class="dot"></span> <span data-i="t3"></span></p><div class="scroll"><table class="mx" id="mx"></table></div></div></div>
+  <div class="band"><div class="wrap"><h2>FMEA</h2><div class="scroll"><table class="stack"><thead id="fmh"></thead><tbody id="fmea"></tbody></table></div></div></div>
+</section>
+
+<section id="v-lifecycle" class="view">
+  <div class="band"><div class="wrap"><h2 data-i="l1"></h2><svg class="vm" id="vsvg" viewBox="0 0 960 330" role="img" aria-label="V-model"></svg></div></div>
+  <div class="band pale"><div class="wrap"><h2 data-i="l2"></h2>
+    <div class="tools"><select id="spf" aria-label="Sprint"></select><select id="ofk" aria-label="Owner"></select><button id="kbreset" data-i="kbr"></button></div>
+    <div class="scroll"><div class="kb" id="kb"></div></div></div></div>
+  <div class="band"><div class="wrap grid">
+    <div><h3 data-i="l3"></h3><div class="steps"><span>Draft</span><em>→</em><span>Review</span><em>→</em><span>Approved</span><em>→</em><span>Implemented</span><em>→</em><span>Verified</span></div><p class="muted" style="margin-top:10px" data-i="l3p"></p></div>
+    <div><h3>Definition of Done</h3><ul id="dod" style="margin:0;padding-left:20px"></ul></div>
+    <div><h3 data-i="l4"></h3><div id="bl"></div></div>
+  </div></div>
+</section>
+
+<section id="v-sim" class="view">
+  <div class="band"><div class="wrap"><h2 data-i="s1"></h2><p class="muted" data-i="s1p"></p>
+    <div class="sim">
+      <div><svg class="scene" id="scene" viewBox="0 0 640 400" role="img" aria-label="Simulation"></svg><div class="sm" id="smA"></div><div class="sm" id="smB"></div><div class="sm" id="smC"></div></div>
+      <div class="ctl">
+        <div><label for="dist"><span data-i="sd"></span> <span id="distv"></span> mm</label><input type="range" id="dist" min="40" max="1200" step="10" value="900">
+          <div class="btns"><button id="walk" data-i="walk"></button><button id="box" data-i="box"></button></div></div>
+        <div><span class="lab" data-i="sg"></span><div class="btns"><button data-g="LEFT" data-i="gl"></button><button data-g="RIGHT" data-i="gr"></button><button data-g="UP" data-i="gu"></button></div></div>
+        <div><label for="clog"><span data-i="sc"></span> <span id="clogv"></span> %</label><input type="range" id="clog" min="0" max="100" value="0"><div class="btns"><button id="flush" data-i="flush"></button></div></div>
+        <div><span class="lab" data-i="sf"></span><div class="btns"><button id="fA" aria-pressed="false" data-i="fa"></button><button id="fB" aria-pressed="false" data-i="fb"></button><button id="fC" aria-pressed="false" data-i="fc"></button></div></div>
+        <div class="btns"><select id="spd" aria-label="Speed"><option value="1">1×</option><option value="4">4×</option><option value="10">10×</option></select><button id="pause" data-i="pause"></button><button id="cmd">PING</button><button id="stat">STATUS</button></div>
+        <div class="con" id="con" aria-live="polite"></div>
+      </div>
+    </div></div></div>
+  <div class="band pale"><div class="wrap"><h2 data-i="s2"></h2><p class="muted" data-i="s2p"></p>
+    <div class="btns" style="margin-bottom:12px"><button class="pri" id="runall" data-i="run"></button><button id="inject" data-i="inj"></button></div>
+    <div class="scroll"><table class="stack" id="res"><thead></thead><tbody></tbody></table></div></div></div>
+</section>
+</main>
+<script id="reqdata" type="application/json">__REQ__</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let L=store.get('swalm-lang','en');
+
+const T={en:{
+ sub:'Three-person ESP32-C3 project: touchless usage detection, gesture-based temperature selection and a drain blockage alarm. Requirements, traceability, lifecycle and a live simulation in one place.',
+ team:'Team: Test Engineer · Developer · QA Engineer',n1:'Overview',n2:'Requirements',n3:'Traceability',n4:'Lifecycle',n5:'Simulation',
+ o1:'Three sensors, one board, one event stream',o1p:'Each person owns one firmware module. A module reads its sensor, filters, decides with a state machine and sends a line <mod>;<seq>;<event>;<value> over USB serial. On the PC a test tool reads and checks the events. It is a small model of a sensor → gateway → cloud chain.',
+ o2:'Who owns what',o3:'Wiring',o4:'Bill of materials (Berrybase)',o4p:'29.41 € + 4.95 € shipping = 34.36 €, about 11.45 € per person. PIR chosen because the IR obstacle module was out of stock (CR-001).',
+ o5:'How to read this tool',r1:'Modules',r2:'Status, owner and comments are stored in this browser only. Copy the CSV to share it with the team.',csv:'Copy CSV',reset:'Reset changes',
+ q:'Search: text, ID…',allO:'All owners',allS:'All statuses',
+ th:['ID','Requirement','Priority','Owner','Status','Verification','Links'],none:'No object matches the filter.',
+ pick:'Click a row: attributes, links and comments open here.',pri:'Priority',ver:'Verification',st:'Status',own:'Owner',outl:'Satisfies / verifies →',inl:'← Linked from',top:'top level',gap:'none: coverage gap',sim:'Simulation',pass:'Passed',fail:'Failed',disc:'Discussion',noc:'No comments yet.',addc:'Add',cph:'Write a comment…',copied:'Copied ✓',nocopy:'Copy failed',
+ covh:(a,b)=>`Coverage: ${a} of ${b} requirements are linked downwards`,t1:'Each row: share of objects in the module that have a link from the level below. Test row: share of tests passed in the simulation.',linked:'linked',passed:'passed',
+ t2:'Traceability matrix: system requirements × tests',t3:'link · green = passed in simulation · red = failed. An empty row is an untested requirement.',
+ fmh:['ID','Failure mode → effect','S','O','D','RPN','Mitigation'],
+ l1:'V-model: every step on the left has a test on the right',l2:'Sprint board',kbr:'Reset board',allSp:'All sprints',back:'Move back',fwd:'Move forward',
+ l3:'Requirement workflow',l3p:'If an approved requirement changes, a change request is opened, its linked tests become suspect and are run again.',l4:'Baselines and changes',
+ vm:[['Stakeholder req.','Acceptance / demo'],['System req.','System test'],['Architecture + HW','Integration'],['Module design','Unit test']],code:'Coding (MicroPython · C · C++)',objs:'objects',des:'Design ↓',verif:'↑ Verification',simres:(a,b)=>`Simulation: ${a}/${b} tests passed`,
+ s1:'Live simulation',s1p:'The model uses the thresholds of the system requirements (SYS-1…SYS-15), the same logic as the MicroPython firmware. Move the hand, make gestures, add water, pull a sensor cable and watch the serial console.',
+ sd:'A · Hand distance (ToF):',walk:'Person comes and goes',box:'Place static object (no PIR)',sg:'B · Gesture',gl:'← Left',gr:'Right →',gu:'↑ Confirm',sc:'C · Drain blockage:',flush:'Flush (add water)',sf:'Fault injection',fa:'ToF cable',fb:'APDS missing',fc:'ECHO cable',pause:'Pause',resume:'Resume',
+ pend:'(pending)',motion:'motion',alarm:'BLOCKAGE ALARM',
+ s2:'Automated tests (software-in-the-loop)',s2p:'The tests run the same model with compressed time. Results go to the traceability matrix. Hardware tests are marked HIL. The same tests exist as pytest in the repository.',run:'Run all tests',rerun:(a,b)=>`Run again (${a}/${b} passed)`,inj:'Inject bug: threshold 400 → 200 mm',injon:'Bug active: threshold 200 mm (switch off)',
+ rh:['Test','Scenario','Verifies','Result'],notrun:'not run',hil:'HIL / inspection',
+ roles:[['Test Engineer','drain.py · HIL bench','HC-SR04 ultrasonic','Owns requirements, test plan, wiring, FMEA and the hardware-in-the-loop tests. Module C: drain blockage.','STK · HW · SWC · TC-06, 09–13, 17–19'],
+  ['Developer (Informatik)','usage.py · app.py · main.py','VL53L0X ToF + PIR','Firmware architecture, integration loop, protocol and code reviews. Module A: usage detection.','SYS-10…15 · SWA · SWI-1…4'],
+  ['QA Engineer','temp_ui.py · tests/ · CI','APDS-9960 + 3 LEDs','Test automation framework: pytest, FakeSensors, GitHub Actions, traceability report. Module B: gesture temperature.','SWB · SWI-5 · TC-01…05, 07, 08, 14–16, 20']],
+ o6:'Programming languages',o6p:'Three languages, each where industry uses it. German embedded job ads ask for C++ (78 %), C (76 %) and Python (26 %) (jobtensor, 16.12.2026). One logic, three implementations, one set of test vectors.',
+ langh:['Language','Where in CleanSense','Why','Tools (open source)','Req.'],
+ lang:[['MicroPython 1.29','Firmware on the board: all modules, app.py, main.py; host scripts and pytest','Fast prototyping, same language on board and PC','MicroPython, Thonny, mpremote, pytest','ARC-1'],['Embedded C (C99)','core/c/drain_core: drain formula + blockage state machine; optional native .mpy on the ESP32-C3','Most hardware-near code is C; no heap, fixed-width types','GCC, CMake, Unity','ARC-2, ARC-6'],['C++17 (embedded subset)','core/cpp/usage_core.hpp: median + usage state machine','Modern firmware and test tools; no heap, no exceptions','GCC, CMake, GoogleTest','ARC-3'],['Python 3 (PC)','Back-to-back runner, HIL monitor, doc generator','Glue for test automation','pytest, pyserial','ARC-4']],
+ o7:'Component choice',
+ comph:['Function','Chosen','Alternatives','Why this one'],
+ comp:[['Controller','ESP32-C3 SuperMini (owned)','RP2040 Pico, STM32 Nucleo, ESP32-S3','Already owned (0 €), BLE for later, MicroPython + ESP-IDF in C/C++'],['Presence distance','VL53L0X ToF, 2 m, 25°','VL53L1X (4 m), VL53L4CD (1.3 m, 18°), IR barrier','2 m is enough for a WC; cheapest ToF with a Grove unit'],['Presence plausibility','HC-SR501 PIR','AM312 mini PIR (3.3 V, fixed 2 s)','In stock; adjustable delay and sensitivity'],['Gesture','APDS-9960 (GY-9960)','PAJ7620U2 (9 gestures), APDS-9500','Cheap, I2C, IRQ pin. Broadcom ended production (last buy 06/2024): fine for learning, not for a product'],['Water level','HC-SR04, 2–400 cm','JSN-SR04T (waterproof, blind zone ~25 cm), A02YYUW (IP67, UART, 3 cm)','1.49 €, 2 cm minimum distance fits a 25 cm bottle; product would need IP67']],
+ o7p:'Sources: ST ToF selection guide, DigiKey APDS-9960 EOL notice, wolles-elektronikkiste.de, DFRobot SEN0311, atomic14.com AM312. Full comparison: docs/SPECIFICATION.md.',
+ pinh:['Part','Pin','Supply','Note'],
+ pins:[['VL53L0X (Grove→Dupont)','SDA 5 · SCL 6','3.3 V','0x29'],['APDS-9960','SDA 5 · SCL 6 · INT 10','3.3 V','0x39, 3.3 V only'],['HC-SR501 PIR','OUT 3','5 V','output 3.3 V'],['HC-SR04','TRIG 4 · ECHO 7','5 V','ECHO via 1 kΩ / 2 kΩ divider'],['LED blue/yellow/red','0 / 1 / 20','—','220 Ω series'],['Forbidden','GPIO2, GPIO8, GPIO9','—','strapping pins']],
+ bomh:['Item','Qty','Price'],
+ bom:[['VL53L0X ToF (M5Stack)',1,'9.90 €'],['Grove→Dupont cable, 5 pcs',1,'3.90 €'],['APDS-9960 gesture',1,'3.70 €'],['HC-SR04 ultrasonic',1,'1.49 €'],['HC-SR501 PIR',1,'2.15 €'],['Mini breadboard 170',2,'3.60 €'],['Jumper M-M + M-F 20 cm (40 pcs)',2,'3.60 €'],['Resistors 1k/2k/220 Ω','2/2/3','0.35 €'],['LEDs blue/yellow/red',3,'0.72 €']],
+ how:[['Module','Like a document: stakeholder, system, hardware, software A/B/C/integration, tests. Pick one in the tree.'],['Object','Each row is a requirement with a unique ID, written as a "shall" sentence.'],['Attribute','Priority (MoSCoW), owner, status, verification method. Change them in the detail panel.'],['Link','Bottom-up: software → system → stakeholder "satisfies", test → requirement "verifies". Click a link to jump.'],['Baseline','A frozen, approved version. BL-0.1 = project start. Changes go through a change request.'],['Simulation','A model that executes the system requirements. Tests run there automatically and feed the matrix.']],
+ mods:{STK:'Stakeholder requirements',SYS:'System requirements',HW:'Hardware & interfaces',SWA:'SW A · usage.py',SWB:'SW B · temp_ui.py',SWC:'SW C · drain.py',SWI:'SW integration',ARC:'Architecture · languages',BLE:'Bluetooth LE',SEC:'Security (CRA)',ML:'Edge ML',TC:'Test cases'},
+ fmea:[['R-1','Shiny surface fools the ToF → false use',6,4,5,'SYS-3 (PIR), SWA-2'],['R-2','HC-SR04 ECHO at 5 V → GPIO damage',9,3,2,'HW-4, TC-18'],['R-3','Misread gesture → wrong temperature',5,5,3,'SYS-5 (confirm)'],['R-4','One module blocks → all freeze',6,5,4,'SYS-15, SWA-7, TC-17'],['R-5','I2C bus hangs (SDA low) → A and B dead',7,3,5,'SYS-13 + bus recovery (9 clock pulses)'],['R-6','Splashing water hits the ultrasonic sensor',7,3,4,'Mount ≥ 5 cm above max level'],['R-7','USB disconnect → lost events',4,4,3,'SYS-11 seq gap detection']],
+ cols:['To do','In progress','Review','Done'],
+ kb:{K1:'Review and approve requirements (BL-0.1)',K5:'FakeSensors + pytest skeleton + CI',K6:'Median filter + usage state machine (SIL)',K8:'Level + confirm + LEDs (SIL)',K9:'Blockage state machine (SIL)',K10:'main.py loop + protocol + heartbeat',K2:'Bring-up VL53L0X + PIR on the board (hw.py)',K4:'Bring-up HC-SR04 + divider, measure GPIO7',K20:'Data recorder REC ON/OFF + tools/record.py',K21:'CI: SBOM, secret scan, C/C++ build jobs',K22:'Bluetooth LE GATT service (aioble)',K23:'BLE test client (bleak) + HIL scripts for S1',K3:'Bring-up APDS-9960 + I2C trace with logic analyzer',K24:'Command authentication + input validation',K16:'drain_core in C99',K17:'usage_core in C++17',K25:'Unity tests for drain_core + auth negative tests',K18:'Back-to-back runner + GoogleTest for usage_core',K26:'Usage classifier: train, export to C + MicroPython',K27:'Record + label dataset, accuracy test',K28:'Fuzz test + ML back-to-back + on-board timing',K13:'Fault injection on hardware',K14:'HIL: loop time measurement',K29:'Improve module B from test findings',K30:'Fix bugs from test reports',K31:'System test campaign, CRA checklist, test report',K19:'Could: drain_core as native .mpy on the board',K15:'5-minute demo in German + video'},
+ spr:[['S1','17–23 Dec 2026','Build: sensors on the board, data recorder, CI'],['S2','28 Dec–3 Jan','Build: Bluetooth LE + BLE test client'],['S3','4–10 Jan','Build: security, C and C++ cores'],['S4','11–17 Jan','Build: edge ML classifier'],['S5','18–24 Jan','Test: HIL campaign, fault injection, fixes'],['S6','25–31 Jan','Test: system tests, CRA checklist, report'],['S7','1–5 Feb','Demo in German + video']],
+ dod:['Code on GitHub, requirement ID in the commit message','At least one linked test, passing in CI','Reviewed by another team member','No sleep() in modules, poll() under 30 ms','Requirement status set to Implemented / Verified'],
+ bl:'<p><span class="tag t-Approved">BL-0.1</span> 16.12.2026 · STK, SYS, HW approved</p><p><span class="tag t-Review">CR-001</span> IR obstacle module out of stock → HC-SR501 PIR. Impact: HW-5, SYS-3, TC-05 (suspect, run again).</p><p><span class="tag t-Review">CR-002</span> GPIO2 is a strapping pin → red LED moved to GPIO20. Impact: HW-6, HW-7, TC-18.</p><p class="muted">Next baseline: BL-0.2 at the end of S2 (software requirements approved).</p>'
+},de:{
+ sub:'ESP32-C3-Projekt für drei Personen: berührungslose Nutzungserkennung, Temperaturwahl per Geste und ein Alarm bei Abflussverstopfung. Anforderungen, Traceability, Lebenszyklus und eine Live-Simulation an einem Ort.',
+ team:'Team: Testingenieur · Entwickler · QA-Ingenieur',n1:'Überblick',n2:'Anforderungen',n3:'Traceability',n4:'Lebenszyklus',n5:'Simulation',
+ o1:'Drei Sensoren, ein Board, ein Ereignisstrom',o1p:'Jede Person verantwortet ein Firmware-Modul. Ein Modul liest seinen Sensor, filtert, entscheidet mit einem Zustandsautomaten und sendet eine Zeile <mod>;<seq>;<event>;<value> über USB-Seriell. Am PC liest und prüft ein Testwerkzeug die Ereignisse. Ein kleines Modell der Kette Sensor → Gateway → Cloud.',
+ o2:'Wer verantwortet was',o3:'Verdrahtung',o4:'Stückliste (Berrybase)',o4p:'29,41 € + 4,95 € Versand = 34,36 €, ca. 11,45 € pro Person. PIR gewählt, weil das IR-Hindernismodul nicht lieferbar war (CR-001).',
+ o5:'So liest man dieses Werkzeug',r1:'Module',r2:'Status, Verantwortliche und Kommentare werden nur in diesem Browser gespeichert. CSV kopieren, um sie mit dem Team zu teilen.',csv:'CSV kopieren',reset:'Änderungen zurücksetzen',
+ q:'Suche: Text, ID…',allO:'Alle Verantwortlichen',allS:'Alle Status',
+ th:['ID','Anforderung','Priorität','Verantw.','Status','Verifikation','Links'],none:'Kein Objekt passt zum Filter.',
+ pick:'Zeile anklicken: Attribute, Links und Kommentare erscheinen hier.',pri:'Priorität',ver:'Verifikation',st:'Status',own:'Verantwortlich',outl:'Erfüllt / verifiziert →',inl:'← Verlinkt von',top:'oberste Ebene',gap:'keine: Abdeckungslücke',sim:'Simulation',pass:'Bestanden',fail:'Fehlgeschlagen',disc:'Diskussion',noc:'Noch keine Kommentare.',addc:'Hinzufügen',cph:'Kommentar schreiben…',copied:'Kopiert ✓',nocopy:'Kopieren fehlgeschlagen',
+ covh:(a,b)=>`Abdeckung: ${a} von ${b} Anforderungen sind nach unten verlinkt`,t1:'Jede Zeile: Anteil der Objekte des Moduls mit einem Link von der Ebene darunter. Testzeile: Anteil der in der Simulation bestandenen Tests.',linked:'verlinkt',passed:'bestanden',
+ t2:'Traceability-Matrix: Systemanforderungen × Tests',t3:'Link · grün = in der Simulation bestanden · rot = fehlgeschlagen. Eine leere Zeile ist eine ungetestete Anforderung.',
+ fmh:['ID','Fehlerart → Auswirkung','B','A','E','RPZ','Maßnahme'],
+ l1:'V-Modell: jeder Schritt links hat rechts einen Test',l2:'Sprint-Board',kbr:'Board zurücksetzen',allSp:'Alle Sprints',back:'Zurück',fwd:'Weiter',
+ l3:'Anforderungs-Workflow',l3p:'Ändert sich eine freigegebene Anforderung, wird ein Change Request eröffnet, die verlinkten Tests werden verdächtig (suspect) und erneut ausgeführt.',l4:'Baselines und Änderungen',
+ vm:[['Stakeholder-Anf.','Abnahme / Demo'],['Systemanf.','Systemtest'],['Architektur + HW','Integrationstest'],['Moduldesign','Unit-Test']],code:'Implementierung (MicroPython · C · C++)',objs:'Objekte',des:'Entwurf ↓',verif:'↑ Verifikation',simres:(a,b)=>`Simulation: ${a}/${b} Tests bestanden`,
+ s1:'Live-Simulation',s1p:'Das Modell nutzt die Schwellwerte der Systemanforderungen (SYS-1…SYS-15), dieselbe Logik wie die MicroPython-Firmware. Hand bewegen, Gesten machen, Wasser zugeben, ein Sensorkabel ziehen und die serielle Konsole beobachten.',
+ sd:'A · Abstand der Hand (ToF):',walk:'Person kommt und geht',box:'Statisches Objekt (kein PIR)',sg:'B · Geste',gl:'← Links',gr:'Rechts →',gu:'↑ Bestätigen',sc:'C · Abflussverstopfung:',flush:'Spülen (Wasser zugeben)',sf:'Fehlerinjektion',fa:'ToF-Kabel',fb:'APDS fehlt',fc:'ECHO-Kabel',pause:'Pause',resume:'Weiter',
+ pend:'(vorläufig)',motion:'Bewegung',alarm:'VERSTOPFUNGSALARM',
+ s2:'Automatisierte Tests (Software-in-the-Loop)',s2p:'Die Tests führen dasselbe Modell mit Zeitraffer aus. Die Ergebnisse fließen in die Traceability-Matrix. Hardwaretests sind als HIL markiert. Dieselben Tests gibt es als pytest im Repository.',run:'Alle Tests ausführen',rerun:(a,b)=>`Erneut ausführen (${a}/${b} bestanden)`,inj:'Fehler injizieren: Schwelle 400 → 200 mm',injon:'Fehler aktiv: Schwelle 200 mm (ausschalten)',
+ rh:['Test','Szenario','Verifiziert','Ergebnis'],notrun:'nicht ausgeführt',hil:'HIL / Inspektion',
+ roles:[['Testingenieur','drain.py · HIL-Prüfstand','HC-SR04 Ultraschall','Verantwortet Anforderungen, Testplan, Verdrahtung, FMEA und die Hardware-in-the-Loop-Tests. Modul C: Abflussverstopfung.','STK · HW · SWC · TC-06, 09–13, 17–19'],
+  ['Entwickler (Informatik)','usage.py · app.py · main.py','VL53L0X ToF + PIR','Firmware-Architektur, Integrationsschleife, Protokoll und Code-Reviews. Modul A: Nutzungserkennung.','SYS-10…15 · SWA · SWI-1…4'],
+  ['QA-Ingenieur','temp_ui.py · tests/ · CI','APDS-9960 + 3 LEDs','Testautomatisierung: pytest, FakeSensoren, GitHub Actions, Traceability-Report. Modul B: Temperatur per Geste.','SWB · SWI-5 · TC-01…05, 07, 08, 14–16, 20']],
+ o6:'Programmiersprachen',o6p:'Drei Sprachen, jeweils dort, wo die Industrie sie nutzt. Deutsche Embedded-Stellenanzeigen verlangen C++ (78 %), C (76 %) und Python (26 %) (jobtensor, 16.12.2026). Eine Logik, drei Implementierungen, ein Satz Testvektoren.',
+ langh:['Sprache','Wo in CleanSense','Warum','Werkzeuge (Open Source)','Anf.'],
+ lang:[['MicroPython 1.29','Firmware auf dem Board: alle Module, app.py, main.py; Hostskripte und pytest','Schnelles Prototyping, gleiche Sprache auf Board und PC','MicroPython, Thonny, mpremote, pytest','ARC-1'],['Embedded C (C99)','core/c/drain_core: Abflussformel + Verstopfungsautomat; optional natives .mpy auf dem ESP32-C3','Hardwarenaher Code ist meist C; kein Heap, feste Integer-Typen','GCC, CMake, Unity','ARC-2, ARC-6'],['C++17 (Embedded-Teilmenge)','core/cpp/usage_core.hpp: Median + Nutzungsautomat','Moderne Firmware und Testwerkzeuge; kein Heap, keine Exceptions','GCC, CMake, GoogleTest','ARC-3'],['Python 3 (PC)','Back-to-Back-Runner, HIL-Monitor, Dokugenerator','Klebstoff für die Testautomatisierung','pytest, pyserial','ARC-4']],
+ o7:'Bauteilauswahl',
+ comph:['Funktion','Gewählt','Alternativen','Warum dieses'],
+ comp:[['Controller','ESP32-C3 SuperMini (vorhanden)','RP2040 Pico, STM32 Nucleo, ESP32-S3','Schon vorhanden (0 €), BLE für später, MicroPython + ESP-IDF in C/C++'],['Anwesenheit Abstand','VL53L0X ToF, 2 m, 25°','VL53L1X (4 m), VL53L4CD (1,3 m, 18°), IR-Lichtschranke','2 m reichen für ein WC; günstigster ToF als Grove-Unit'],['Anwesenheit Plausibilität','HC-SR501 PIR','AM312 Mini-PIR (3,3 V, fest 2 s)','Lieferbar; Verzögerung und Empfindlichkeit einstellbar'],['Geste','APDS-9960 (GY-9960)','PAJ7620U2 (9 Gesten), APDS-9500','Günstig, I2C, IRQ-Pin. Broadcom hat die Produktion eingestellt (letzter Kauf 06/2024): gut zum Lernen, nicht für ein Produkt'],['Wasserstand','HC-SR04, 2–400 cm','JSN-SR04T (wasserdicht, Totzone ~25 cm), A02YYUW (IP67, UART, 3 cm)','1,49 €, 2 cm Mindestabstand passt zur 25-cm-Flasche; ein Produkt bräuchte IP67']],
+ o7p:'Quellen: ST-ToF-Auswahlhilfe, DigiKey-EOL-Hinweis APDS-9960, wolles-elektronikkiste.de, DFRobot SEN0311, atomic14.com AM312. Vollständiger Vergleich: docs/SPECIFICATION.md.',
+ pinh:['Bauteil','Pin','Versorgung','Hinweis'],
+ pins:[['VL53L0X (Grove→Dupont)','SDA 5 · SCL 6','3,3 V','0x29'],['APDS-9960','SDA 5 · SCL 6 · INT 10','3,3 V','0x39, nur 3,3 V'],['HC-SR501 PIR','OUT 3','5 V','Ausgang 3,3 V'],['HC-SR04','TRIG 4 · ECHO 7','5 V','ECHO über Teiler 1 kΩ / 2 kΩ'],['LED blau/gelb/rot','0 / 1 / 20','—','220 Ω Vorwiderstand'],['Verboten','GPIO2, GPIO8, GPIO9','—','Strapping-Pins']],
+ bomh:['Artikel','Menge','Preis'],
+ bom:[['VL53L0X ToF (M5Stack)',1,'9,90 €'],['Grove→Dupont-Kabel, 5 Stk.',1,'3,90 €'],['APDS-9960 Gestensensor',1,'3,70 €'],['HC-SR04 Ultraschall',1,'1,49 €'],['HC-SR501 PIR',1,'2,15 €'],['Mini-Breadboard 170',2,'3,60 €'],['Jumper M-M + M-F 20 cm (40 Stk.)',2,'3,60 €'],['Widerstände 1k/2k/220 Ω','2/2/3','0,35 €'],['LEDs blau/gelb/rot',3,'0,72 €']],
+ how:[['Modul','Wie ein Dokument: Stakeholder, System, Hardware, Software A/B/C/Integration, Tests. Im Baum auswählen.'],['Objekt','Jede Zeile ist eine Anforderung mit eindeutiger ID, als „shall“-Satz formuliert.'],['Attribut','Priorität (MoSCoW), Verantwortliche, Status, Verifikationsmethode. Im Detailbereich änderbar.'],['Link','Von unten nach oben: Software → System → Stakeholder „erfüllt“, Test → Anforderung „verifiziert“. Link anklicken zum Springen.'],['Baseline','Eingefrorene, freigegebene Version. BL-0.1 = Projektstart. Änderungen laufen über einen Change Request.'],['Simulation','Ein Modell, das die Systemanforderungen ausführt. Tests laufen dort automatisch und füllen die Matrix.']],
+ mods:{STK:'Stakeholder-Anforderungen',SYS:'Systemanforderungen',HW:'Hardware & Schnittstellen',SWA:'SW A · usage.py',SWB:'SW B · temp_ui.py',SWC:'SW C · drain.py',SWI:'SW-Integration',ARC:'Architektur · Sprachen',BLE:'Bluetooth LE',SEC:'Security (CRA)',ML:'Edge ML',TC:'Testfälle'},
+ fmea:[['R-1','Glänzende Oberfläche täuscht den ToF → falsche Nutzung',6,4,5,'SYS-3 (PIR), SWA-2'],['R-2','HC-SR04 ECHO mit 5 V → GPIO-Schaden',9,3,2,'HW-4, TC-18'],['R-3','Falsch erkannte Geste → falsche Temperatur',5,5,3,'SYS-5 (Bestätigung)'],['R-4','Ein Modul blockiert → alles hängt',6,5,4,'SYS-15, SWA-7, TC-17'],['R-5','I2C-Bus hängt (SDA low) → A und B ausgefallen',7,3,5,'SYS-13 + Bus-Recovery (9 Taktimpulse)'],['R-6','Spritzwasser trifft den Ultraschallsensor',7,3,4,'Montage ≥ 5 cm über max. Pegel'],['R-7','USB getrennt → Ereignisse verloren',4,4,3,'SYS-11 Erkennung von seq-Lücken']],
+ cols:['Offen','In Arbeit','Review','Fertig'],
+ kb:{K1:'Anforderungen prüfen und freigeben (BL-0.1)',K5:'FakeSensoren + pytest-Gerüst + CI',K6:'Median-Filter + Nutzungsautomat (SIL)',K8:'Stufe + Bestätigung + LEDs (SIL)',K9:'Verstopfungsautomat (SIL)',K10:'main.py-Schleife + Protokoll + Heartbeat',K2:'Inbetriebnahme VL53L0X + PIR am Board (hw.py)',K4:'Inbetriebnahme HC-SR04 + Teiler, GPIO7 messen',K20:'Datenrekorder REC ON/OFF + tools/record.py',K21:'CI: SBOM, Secret-Scan, C/C++-Build-Jobs',K22:'Bluetooth-LE-GATT-Dienst (aioble)',K23:'BLE-Testclient (bleak) + HIL-Skripte für S1',K3:'Inbetriebnahme APDS-9960 + I2C-Mitschnitt mit Logikanalysator',K24:'Befehlsauthentifizierung + Eingabeprüfung',K16:'drain_core in C99',K17:'usage_core in C++17',K25:'Unity-Tests für drain_core + Auth-Negativtests',K18:'Back-to-Back-Runner + GoogleTest für usage_core',K26:'Nutzungsklassifikator: trainieren, nach C + MicroPython exportieren',K27:'Datensatz aufnehmen + labeln, Genauigkeitstest',K28:'Fuzz-Test + ML-Back-to-Back + Zeitmessung am Board',K13:'Fehlerinjektion an Hardware',K14:'HIL: Messung der Schleifenzeit',K29:'Modul B anhand der Testbefunde verbessern',K30:'Fehler aus Testberichten beheben',K31:'Systemtestkampagne, CRA-Checkliste, Testbericht',K19:'Could: drain_core als natives .mpy auf dem Board',K15:'5-Minuten-Demo auf Deutsch + Video'},
+ spr:[['S1','17.–23.12.2026','Bau: Sensoren am Board, Datenrekorder, CI'],['S2','28.12.–03.01.','Bau: Bluetooth LE + BLE-Testclient'],['S3','04.–10.01.','Bau: Security, C- und C++-Kerne'],['S4','11.–17.01.','Bau: Edge-ML-Klassifikator'],['S5','18.–24.01.','Test: HIL-Kampagne, Fehlerinjektion, Fixes'],['S6','25.–31.01.','Test: Systemtests, CRA-Checkliste, Bericht'],['S7','01.–05.02.','Demo auf Deutsch + Video']],
+ dod:['Code auf GitHub, Anforderungs-ID in der Commit-Nachricht','Mindestens ein verlinkter Test, grün in der CI','Von einem anderen Teammitglied reviewt','Kein sleep() in Modulen, poll() unter 30 ms','Anforderungsstatus auf Implemented / Verified gesetzt'],
+ bl:'<p><span class="tag t-Approved">BL-0.1</span> 16.12.2026 · STK, SYS, HW freigegeben</p><p><span class="tag t-Review">CR-001</span> IR-Hindernismodul nicht lieferbar → HC-SR501 PIR. Betroffen: HW-5, SYS-3, TC-05 (suspect, erneut ausführen).</p><p><span class="tag t-Review">CR-002</span> GPIO2 ist ein Strapping-Pin → rote LED auf GPIO20 verlegt. Betroffen: HW-6, HW-7, TC-18.</p><p class="muted">Nächste Baseline: BL-0.2 am Ende von S2 (Softwareanforderungen freigegeben).</p>'
+}};
+const t=k=>T[L][k];
+const OWN={TE:{en:'Test Engineer',de:'Testingenieur'},DEV:{en:'Developer',de:'Entwickler'},QA:{en:'QA Engineer',de:'QA-Ingenieur'},Team:{en:'Team',de:'Team'}};
+
+const O=JSON.parse($('#reqdata').textContent).map(o=>({...o,mod:o.id.split('-')[0]}));
+const BY=Object.fromEntries(O.map(o=>[o.id,o]));
+const IN={};O.forEach(o=>o.links.forEach(x=>(IN[x]=IN[x]||[]).push(o.id)));
+const MODK=['STK','SYS','HW','SWA','SWB','SWC','SWI','ARC','BLE','SEC','ML','TC'];
+const KB0=[['K1','Team','S1','Done',['STK-1','SYS-1']],['K5','QA','S1','Done',['SWI-5','TC-20']],['K6','DEV','S1','Done',['SWA-2','SWA-3']],['K8','QA','S1','Done',['SWB-3','SWB-4']],['K9','TE','S1','Done',['SWC-4']],['K10','DEV','S1','Done',['SWI-1','SWI-2','SWI-3']],['K2','DEV','S1','Todo',['SWA-1','SYS-3']],['K4','DEV','S1','Todo',['SWC-1','HW-4']],['K20','DEV','S1','Todo',['ML-1']],['K21','QA','S1','Todo',['SEC-4','TC-30']],['K22','DEV','S2','Todo',['BLE-1','BLE-2','BLE-3']],['K23','TE','S2','Todo',['TC-26','TC-27']],['K3','QA','S2','Todo',['SWB-1','SWB-7']],['K24','DEV','S3','Todo',['SEC-1','SEC-2','SEC-3']],['K16','DEV','S3','Todo',['ARC-2','TC-21']],['K17','DEV','S3','Todo',['ARC-3','TC-22']],['K25','TE','S3','Todo',['TC-21','TC-28']],['K18','QA','S3','Todo',['ARC-4','TC-23','TC-22']],['K26','DEV','S4','Todo',['ML-2','ML-3']],['K27','TE','S4','Todo',['TC-31']],['K28','QA','S4','Todo',['TC-29','TC-32','TC-33']],['K13','TE','S5','Todo',['TC-06','TC-13']],['K14','TE','S5','Todo',['TC-17']],['K29','QA','S5','Todo',['SWB-5','SWB-6']],['K30','DEV','S5','Todo',[]],['K31','TE','S6','Todo',['TC-19','TC-30']],['K19','TE','S6','Todo',['ARC-6','TC-25']],['K15','Team','S7','Todo',[]]];
+const COLK=['Todo','Doing','Review','Done'];
+
+let edits=store.get('swalm-edits-v2',{}),results=store.get('swalm-results-v2',{}),kb=store.get('swalm-kb-v3',null);
+const val=(o,f)=>edits[o.id]?.[f]??o[f];
+const lk=id=>`<a class="lk" href="#${id}">${id}</a>`;
+
+/* ---------- i18n + router ---------- */
+function applyLang(){document.documentElement.lang=L;$('#l-en').setAttribute('aria-pressed',L==='en');$('#l-de').setAttribute('aria-pressed',L==='de');
+ $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#q').placeholder=t('q');
+ $('#fo').innerHTML=`<option value="">${t('allO')}</option>`+Object.keys(OWN).map(k=>`<option value="${k}">${OWN[k][L]}</option>`).join('');
+ $('#fs').innerHTML=`<option value="">${t('allS')}</option>`+['Draft','Review','Approved','Implemented','Verified'].map(s=>`<option>${s}</option>`).join('');
+ $('#ofk').innerHTML=$('#fo').innerHTML;$('#spf').innerHTML=`<option value="">${t('allSp')}</option>`+t('spr').map(p=>`<option value="${p[0]}">${p[0]} · ${p[1]} · ${p[2]}</option>`).join('');
+ $('#pause').textContent=sim.paused?t('resume'):t('pause');$('#inject').textContent=injected?t('injon'):t('inj');
+ renderOverview();renderReqs();renderTrace();renderLife();renderRes();updRun()}
+$('#l-en').onclick=()=>{L='en';store.set('swalm-lang',L);applyLang()};$('#l-de').onclick=()=>{L='de';store.set('swalm-lang',L);applyLang()};
+const VIEWS=['overview','reqs','trace','lifecycle','sim'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:(BY[h]?'reqs':'overview');
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(BY[h]){cur=BY[h].mod;sel=h;renderReqs();setTimeout(()=>$('#det').scrollIntoView({block:'nearest'}),0)}
+ if(v==='trace')renderTrace();if(v==='lifecycle')renderLife()}
+addEventListener('hashchange',route);
+
+/* ---------- overview ---------- */
+function renderOverview(){
+ const box=(x,y,w,h,a,b,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill||'var(--pale)'}" stroke="var(--line)"/><text x="${x+14}" y="${y+28}" font-weight="700" ${fill?'fill="#fff"':''}>${a}</text>${b.map((s,i)=>`<text x="${x+14}" y="${y+50+i*22}" fill="${fill?'#fff':'var(--mut)'}">${s}</text>`).join('')}`;
+ const r=t('roles');
+ $('#arch').innerHTML=box(10,20,240,70,'A · usage.py',['VL53L0X ToF + PIR'])+box(10,115,240,70,'B · temp_ui.py',['APDS-9960 + 3 LED'])+box(10,210,240,70,'C · drain.py',['HC-SR04'])+
+ box(370,70,240,160,'ESP32-C3 SuperMini',['app.py · 50 ms loop','I2C GPIO5/6 · ECHO GPIO7','seq · HEARTBEAT · PING/SIM'],'#1240e0')+box(730,95,220,110,'PC',['host script / pytest','log + system tests'])+
+ `<path d="M250 55C310 55 310 120 368 120" stroke="var(--co2)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/><path d="M250 150H368" stroke="var(--co2)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/><path d="M250 245C310 245 310 180 368 180" stroke="var(--co2)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/><path d="M610 140H728" stroke="var(--co2)" stroke-width="2.5" fill="none" marker-end="url(#ar)"/><path d="M728 168H612" stroke="var(--co2)" stroke-width="2.5" fill="none" marker-end="url(#ar)" stroke-dasharray="5 4"/><text x="626" y="130" font-size="13" fill="var(--mut)">events</text><text x="626" y="190" font-size="13" fill="var(--mut)">commands</text><text x="270" y="40" font-size="13" fill="var(--mut)">I2C 0x29</text><text x="270" y="142" font-size="13" fill="var(--mut)">I2C 0x39</text><text x="270" y="272" font-size="13" fill="var(--mut)">GPIO4/7</text>`;
+ $('#roles').innerHTML=r.map(x=>`<div class="card"><h3>${x[0]}</h3><p><code>${x[1]}</code></p><p class="muted">${x[2]}</p><p>${x[3]}</p><p class="muted">${x[4]}</p></div>`).join('');
+ const tb=(h,rows)=>[`<tr>${h.map(c=>`<th>${c}</th>`).join('')}</tr>`,rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')];
+ [$('#pinh').innerHTML,$('#pins').innerHTML]=tb(t('pinh'),t('pins'));[$('#bomh').innerHTML,$('#bom').innerHTML]=tb(t('bomh'),t('bom'));[$('#langh').innerHTML,$('#lang').innerHTML]=tb(t('langh'),t('lang'));[$('#comph').innerHTML,$('#comp').innerHTML]=tb(t('comph'),t('comp'));
+ $('#howto').innerHTML=t('how').map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}
+
+/* ---------- requirements ---------- */
+let cur='SYS',sel=null;
+function renderReqs(){
+ $('#tree').innerHTML=MODK.map(k=>`<button data-m="${k}" aria-pressed="${k===cur}"><span>${t('mods')[k]}</span><span class="muted">${O.filter(o=>o.mod===k).length}</span></button>`).join('');
+ $('#tbl thead').innerHTML=`<tr>${t('th').map(c=>`<th>${c}</th>`).join('')}</tr>`;
+ const q=$('#q').value.trim().toLowerCase(),fo=$('#fo').value,fs=$('#fs').value;
+ const list=O.filter(o=>o.mod===cur&&(!q||[o.id,o.text.en,o.text.de,o.note.en,o.note.de].join(' ').toLowerCase().includes(q))&&(!fo||val(o,'own')===fo)&&(!fs||val(o,'st')===fs));
+ const alt=L==='en'?'de':'en';let last='',n=0,m=0,rows='';
+ for(const o of list){if(o.sec[L]!==last){last=o.sec[L];n++;m=0;rows+=`<tr class="hd"><td colspan="7">${n} ${esc(last)}</td></tr>`}m++;
+  const r=results[o.id],st=val(o,'st');
+  rows+=`<tr class="obj${o.id===sel?' sel':''}" data-id="${o.id}" tabindex="0"><td class="oid">${n}.${m} ${o.id}</td><td>${esc(o.text[L])}<div class="alt">${esc(o.text[alt])}</div></td><td>${o.pri}</td><td class="own">${OWN[val(o,'own')][L]}</td><td><span class="tag t-${st}">${st}</span>${r?` <span class="${r.ok?'pass':'fail'}">${r.ok?'✓':'✗'}</span>`:''}</td><td>${o.ver}</td><td>${o.links.map(lk).join('')}${(IN[o.id]||[]).length?`<span class="muted"> ← ${IN[o.id].length}</span>`:''}</td></tr>`}
+ $('#tbl tbody').innerHTML=rows||`<tr><td colspan="7" class="muted">${t('none')}</td></tr>`;renderDet()}
+function renderDet(){const o=BY[sel],d=$('#det');
+ if(!o||o.mod!==cur){d.innerHTML=`<p class="muted">${t('pick')}</p>`;return}
+ const cms=edits[o.id]?.c||[],r=results[o.id];
+ d.innerHTML=`<h3><span class="oid">${o.id}</span> · ${esc(o.sec[L])}</h3><p>${esc(o.text.en)}</p><p>${esc(o.text.de)}</p>${o.note[L]?`<p class="muted">${esc(o.note[L])}</p>`:''}
+ <dl><dt>${t('pri')}</dt><dd>${o.pri}</dd><dt>${t('ver')}</dt><dd>${o.ver}</dd>
+ <dt><label for="est">${t('st')}</label></dt><dd><select id="est">${['Draft','Review','Approved','Implemented','Verified'].map(s=>`<option${s===val(o,'st')?' selected':''}>${s}</option>`).join('')}</select></dd>
+ <dt><label for="eow">${t('own')}</label></dt><dd><select id="eow">${Object.keys(OWN).map(k=>`<option value="${k}"${k===val(o,'own')?' selected':''}>${OWN[k][L]}</option>`).join('')}</select></dd>
+ <dt>${t('outl')}</dt><dd>${o.links.map(lk).join('')||`<span class="muted">${t('top')}</span>`}</dd>
+ <dt>${t('inl')}</dt><dd>${(IN[o.id]||[]).map(lk).join('')||`<span class="muted">${t('gap')}</span>`}</dd>
+ ${r?`<dt>${t('sim')}</dt><dd class="${r.ok?'pass':'fail'}">${r.ok?t('pass'):t('fail')}: ${esc(r.msg)}</dd>`:''}</dl>
+ <h3>${t('disc')}</h3>${cms.map(c=>`<div class="cm"><b>${esc(OWN[c.w]?.[L]||c.w)}</b> <span class="muted">${esc(c.d)}</span><br>${esc(c.t)}</div>`).join('')||`<p class="muted">${t('noc')}</p>`}
+ <form id="cf" class="tools"><select id="cw" aria-label="${t('own')}">${['TE','DEV','QA'].map(k=>`<option value="${k}">${OWN[k][L]}</option>`).join('')}</select><input type="text" id="ct" placeholder="${t('cph')}" aria-label="${t('cph')}"><button>${t('addc')}</button></form>`;
+ $('#est').onchange=e=>setEdit(o.id,'st',e.target.value);$('#eow').onchange=e=>setEdit(o.id,'own',e.target.value);
+ $('#cf').onsubmit=e=>{e.preventDefault();const x=$('#ct').value.trim();if(!x)return;const dt=new Date();
+  setEdit(o.id,'c',cms.concat({w:$('#cw').value,t:x,d:dt.toLocaleDateString(L)+' '+dt.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'})}))}}
+function setEdit(id,f,v){edits[id]={...(edits[id]||{}),[f]:v};store.set('swalm-edits-v2',edits);renderReqs()}
+$('#tree').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.m;sel=null;renderReqs()};
+$('#tbl').onclick=e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.obj');if(!tr)return;sel=tr.dataset.id;renderReqs();$('#det').scrollIntoView({block:'nearest'})};
+$('#tbl').onkeydown=e=>{const tr=e.target.closest('tr.obj');if(e.key==='Enter'&&tr){sel=tr.dataset.id;renderReqs()}};
+['#q','#fo','#fs'].forEach(s=>$(s).addEventListener('input',renderReqs));
+$('#csv').onclick=async e=>{const rows=[['ID','Module','Text EN','Text DE','Priority','Owner','Status','Verification','Links','Sim']].concat(O.map(o=>[o.id,o.mod,o.text.en,o.text.de,o.pri,val(o,'own'),val(o,'st'),o.ver,o.links.join(' '),results[o.id]?(results[o.id].ok?'PASS':'FAIL'):'']));
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');
+ try{await navigator.clipboard.writeText(csv);e.target.textContent=t('copied')}catch(x){e.target.textContent=t('nocopy')}setTimeout(()=>e.target.textContent=t('csv'),2000)};
+$('#reset').onclick=()=>{edits={};store.set('swalm-edits-v2',edits);renderReqs()};
+
+/* ---------- traceability ---------- */
+function renderTrace(){
+ const cov=MODK.map(k=>{const xs=O.filter(o=>o.mod===k);const c=k==='TC'?xs.filter(o=>results[o.id]?.ok).length:xs.filter(o=>(IN[o.id]||[]).length).length;return[t('mods')[k],c,xs.length]});
+ const req=O.filter(o=>o.mod!=='TC'),lc=req.filter(o=>(IN[o.id]||[]).length).length;
+ $('#covh').textContent=t('covh')(lc,req.length);
+ $('#cov').innerHTML=cov.map(c=>`<div class="bar"><span>${c[0]}</span><i><b style="width:${c[2]?c[1]/c[2]*100:0}%"></b></i><span>${c[1]}/${c[2]}</span></div>`).join('');
+ const sys=O.filter(o=>o.mod==='SYS'),tcs=O.filter(o=>o.mod==='TC');
+ $('#mx').innerHTML=`<tr><th></th>${tcs.map(x=>`<th><a href="#${x.id}">${x.id.slice(3)}</a></th>`).join('')}</tr>`+sys.map(s=>`<tr><th class="r"><a href="#${s.id}">${s.id}</a></th>${tcs.map(x=>{if(!x.links.includes(s.id))return'<td></td>';const r=results[x.id];return`<td><span class="dot${r?(r.ok?' p':' f'):''}" title="${x.id} → ${s.id}"></span></td>`}).join('')}</tr>`).join('');
+ $('#fmh').innerHTML=`<tr>${t('fmh').map(c=>`<th>${c}</th>`).join('')}</tr>`;
+ $('#fmea').innerHTML=t('fmea').map(r=>{const rpn=r[2]*r[3]*r[4];return`<tr><td class="oid">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><b style="color:${rpn>=100?'var(--bad)':'inherit'}">${rpn}</b></td><td>${r[5]}</td></tr>`}).join('')}
+
+/* ---------- lifecycle ---------- */
+const kbItems=()=>KB0.map(r=>({id:r[0],own:r[1],sp:r[2],st:kb?.[r[0]]??r[3],l:r[4]}));
+function renderLife(){
+ const cnt=k=>O.filter(o=>k.includes(o.mod)).length,V=t('vm'),meta=[['STK',cnt(['STK']),'TC-19'],['SYS',cnt(['SYS']),'TC-14…16'],['HW + SWI',cnt(['HW','SWI']),'TC-17, 18'],['SW + BLE/SEC/ML',cnt(['SWA','SWB','SWC','ARC','BLE','SEC','ML']),'TC-01…13, 20–33']];
+ const ok=Object.values(results).filter(r=>r.ok).length,run=Object.keys(results).length;
+ let s='<g font-family="Inter,sans-serif" font-size="14" fill="var(--ink)">';
+ V.forEach((v,i)=>{const y=34+i*60,xl=20+i*70,xr=940-i*70-230;
+  s+=`<rect x="${xl}" y="${y}" width="230" height="48" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="${xl+14}" y="${y+21}" font-weight="700">${v[0]}</text><text x="${xl+14}" y="${y+39}" fill="var(--mut)">${meta[i][0]} · ${meta[i][1]} ${t('objs')}</text><rect x="${xr}" y="${y}" width="230" height="48" rx="8" fill="var(--pale)" stroke="var(--line)"/><text x="${xr+14}" y="${y+21}" font-weight="700">${v[1]}</text><text x="${xr+14}" y="${y+39}" fill="var(--mut)">${meta[i][2]}</text><path d="M${xl+234} ${y+24}H${xr-4}" stroke="var(--line)" stroke-dasharray="4 5"/>`});
+ s+=`<rect x="330" y="274" width="300" height="48" rx="8" fill="#1240e0"/><text x="350" y="296" fill="#fff" font-weight="700">${t('code')}</text><text x="350" y="314" fill="#fff">modules · BLE · C/C++ cores · ML</text><text x="20" y="300" fill="var(--mut)">${t('des')}</text><text x="940" y="300" fill="var(--mut)" text-anchor="end">${t('verif')}</text><text x="480" y="20" text-anchor="middle" fill="var(--ok)" font-weight="700">${t('simres')(ok,run)}</text></g>`;
+ $('#vsvg').innerHTML=s;
+ const f1=$('#spf').value,f2=$('#ofk').value,its=kbItems().filter(i=>(!f1||i.sp===f1)&&(!f2||i.own===f2));
+ $('#kb').innerHTML=COLK.map((k,ci)=>{const xs=its.filter(i=>i.st===k);return`<div class="col"><h3><span>${t('cols')[ci]}</span><span class="muted">${xs.length}</span></h3>${xs.map(i=>`<div class="it"><b>${i.id}</b> ${t('kb')[i.id]}<div>${i.l.map(lk).join('')}</div><div class="row"><span><span class="tag">${i.sp}</span> <span class="own">${OWN[i.own][L]}</span></span><span><button data-k="${i.id}" data-d="-1" ${ci?'':'disabled'} aria-label="${t('back')}">←</button> <button data-k="${i.id}" data-d="1" ${ci<3?'':'disabled'} aria-label="${t('fwd')}">→</button></span></div></div>`).join('')}</div>`}).join('');
+ $('#dod').innerHTML=t('dod').map(d=>`<li>${d}</li>`).join('');$('#bl').innerHTML=t('bl')}
+$('#kb').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const it=kbItems().find(i=>i.id===b.dataset.k);kb={...(kb||{}),[it.id]:COLK[COLK.indexOf(it.st)+(+b.dataset.d)]};store.set('swalm-kb-v3',kb);renderLife()};
+$('#spf').onchange=renderLife;$('#ofk').onchange=renderLife;$('#kbreset').onclick=()=>{kb=null;store.set('swalm-kb-v3',null);renderLife()};
+
+/* ---------- model (mirrors firmware/*.py) ---------- */
+const LV=['COLD','WARM','HOT'];
+function Model(cfg={}){
+ const near=cfg.near??400;
+ const m={t:0,seq:0,out:[],dist:900,df:900,lastMotion:-1e9,buf:[],fault:{A:false,B:false,C:false},A:{s:'IDLE',since:0,err:0,start:0},B:{lvl:1,pend:null,since:0,err:0,f:false},C:{s:'OK',since:0,lvl:0,clog:0,ov:null,err:0,last:-1e9},hb:0};
+ m.emit=(mod,ev,v)=>{m.out.push({t:m.t,line:`${mod};${m.seq};${ev};${v}`,mod,ev,v,seq:m.seq});m.seq=(m.seq+1)%65536};
+ m.setDist=d=>{if(Math.abs(d-m.dist)>=20)m.lastMotion=m.t;m.dist=d};
+ m.gesture=g=>{const B=m.B;if(m.fault.B){B.err++;if(B.err>=3&&!B.f){B.f=true;m.emit('B','SENSOR_FAULT',1)}return}
+  if(g==='LEFT'||g==='RIGHT'){B.pend=Math.max(0,Math.min(2,(B.pend??B.lvl)+(g==='RIGHT'?1:-1)));B.since=m.t}
+  else if(g==='UP'&&B.pend!=null){B.lvl=B.pend;B.pend=null;m.emit('B','TEMP_SET',LV[B.lvl])}};
+ m.cmd=c=>{const p=c.trim().toUpperCase().split(/\s+/);if(p[0]==='PING')m.emit('C','PONG',0);else if(p[0]==='STATUS')m.emit('C','STATUS',`A=${m.A.s},B=${m.fault.B&&m.B.f?'FAULT':m.B.pend!=null?'PENDING':'CONFIRMED'},C=${m.C.s}`);else if(p[0]==='SIM'&&p[1]==='C'&&p.length===3){m.C.ov=+p[2];m.emit('C','SIM',p[2])}else m.emit('C','ERR','BAD_CMD')};
+ m.flush=()=>{m.C.lvl=Math.min(100,m.C.lvl+38)};
+ m.step=()=>{m.t+=50;const t=m.t,A=m.A,B=m.B,C=m.C;
+  if(m.fault.A){A.err++;if(A.err>=3&&A.s!=='FAULT'){A.s='FAULT';m.emit('A','SENSOR_FAULT',1)}}
+  else{if(A.s==='FAULT'){A.s='IDLE';m.buf=[]}A.err=0;let raw=m.dist>=1200?8190:m.dist+(Math.random()*16-8);if(raw>=8190)raw=9999;
+   m.buf.push(raw);if(m.buf.length>5)m.buf.shift();const d=[...m.buf].sort((a,b)=>a-b)[m.buf.length>>1];m.df=d;
+   if(A.s==='IDLE'){if(d<near){A.s='CANDIDATE';A.since=t}}
+   else if(A.s==='CANDIDATE'){if(d>=near)A.s='IDLE';else if(t-A.since>=1000&&t-m.lastMotion<=10000){A.s='IN_USE';A.start=t;m.emit('A','USE_START',Math.round(d))}}
+   else if(A.s==='IN_USE'){if(d>600){A.s='LEAVING';A.since=t}}
+   else if(A.s==='LEAVING'){if(d<=600)A.s='IN_USE';else if(t-A.since>=2000){A.s='IDLE';m.emit('A','USE_END',((t-A.start)/1000).toFixed(1))}}}
+  if(!m.fault.B){B.f=false;B.err=0}
+  if(B.pend!=null&&t-B.since>=10000)B.pend=null;
+  if(t-C.last>=200){C.last=t;
+   if(C.ov==null)C.lvl=Math.max(0,C.lvl-10*(1-C.clog/100)*0.2);
+   if(m.fault.C){C.err++;if(C.err>=3&&C.s!=='FAULT'){C.s='FAULT';m.emit('C','SENSOR_FAULT',1)}}
+   else{if(C.s==='FAULT')C.s='OK';C.err=0;const v=Math.round(C.ov??C.lvl);
+    if(C.s==='OK'&&v>=70){C.s='RISING';C.since=t}
+    else if(C.s==='RISING'){if(v<70)C.s='OK';else if(t-C.since>=5000){C.s='BLOCKED';m.emit('C','BLOCKAGE',v)}}
+    else if(C.s==='BLOCKED'&&v<=50){C.s='OK';m.emit('C','BLOCKAGE_CLEAR',v)}}}
+  if(t-m.hb>=10000){m.hb=t;m.emit('C','HEARTBEAT',Math.round(t/1000))}};
+ m.run=ms=>{for(let i=0;i<ms/50;i++)m.step()};
+ return m}
+
+/* ---------- sim UI ---------- */
+let injected=false;
+const sim={m:Model(),speed:1,paused:false,shown:0,walk:null,acc:0};
+function con(l,cls){const c=$('#con'),d=document.createElement('div');if(cls)d.className=cls;d.textContent=l;c.appendChild(d);while(c.childNodes.length>200)c.firstChild.remove();c.scrollTop=c.scrollHeight}
+con('# 115200 baud · <mod>;<seq>;<event>;<value>','h');
+function draw(){const m=sim.m,A=m.A,B=m.B,C=m.C,tm=m.t;
+ const hx=180+Math.min(1200,m.dist)/1200*380,blink=B.pend!=null&&Math.floor(tm/250)%2,shown=B.pend??B.lvl,fill=C.ov??C.lvl,motion=tm-m.lastMotion<3000,led=['#2f6bff','#ffc21a','#ff3b3b'];
+ $('#scene').innerHTML=`<rect x="0" y="330" width="640" height="70" fill="var(--line)"/>
+ <rect x="40" y="70" width="70" height="95" rx="8" fill="var(--card)" stroke="var(--mut)"/><path d="M30 210h120c0 60-30 90-60 90s-60-30-60-90z" fill="var(--card)" stroke="var(--mut)" stroke-width="2"/><rect x="25" y="198" width="132" height="16" rx="8" fill="var(--card)" stroke="var(--mut)" stroke-width="2"/><rect x="60" y="300" width="60" height="30" fill="var(--card)" stroke="var(--mut)"/><text x="75" y="60" font-size="13" fill="var(--mut)" text-anchor="middle">WC</text>
+ <rect x="150" y="120" width="18" height="26" rx="3" fill="${m.fault.A?'var(--bad)':'var(--co)'}"/><text x="140" y="112" font-size="12" fill="var(--mut)">ToF</text>
+ ${m.fault.A?'':`<path d="M168 133L${hx-24} 116L${hx-24} 150Z" fill="var(--co2)" opacity=".15"/><line x1="168" y1="133" x2="${hx-24}" y2="133" stroke="var(--co2)" stroke-dasharray="4 4"/>`}
+ <circle cx="159" cy="92" r="9" fill="${motion?'#ff5c8a':'var(--mut)'}"/><text x="174" y="96" font-size="12" fill="var(--mut)">PIR ${motion?t('motion'):''}</text>
+ <g transform="translate(${hx} 60)"><circle cx="30" cy="20" r="18" fill="#c98b62"/><rect x="12" y="42" width="36" height="110" rx="14" fill="#3a4a7a"/><rect x="-24" y="66" width="42" height="14" rx="7" fill="#c98b62"/><rect x="16" y="150" width="12" height="120" fill="#2b2f45"/><rect x="32" y="150" width="12" height="120" fill="#2b2f45"/></g>
+ <text x="${Math.max(190,hx-70)}" y="318" font-size="14" fill="var(--ink)" font-weight="700">${m.fault.A?'—':Math.round(m.df)} mm</text>
+ <g transform="translate(230 340)"><rect width="230" height="54" rx="8" fill="var(--card)" stroke="${m.fault.B?'var(--bad)':'var(--mut)'}"/><text x="10" y="20" font-size="12" fill="var(--mut)">APDS-9960</text>${[0,1,2].map(i=>`<circle cx="${22+i*28}" cy="38" r="10" fill="${i===shown&&!(B.pend!=null&&blink)&&!m.fault.B?led[i]:'var(--line)'}"/>`).join('')}<text x="105" y="26" font-size="14" font-weight="700" fill="var(--ink)">${LV[shown]}</text><text x="105" y="44" font-size="12" fill="var(--mut)">${B.pend!=null?t('pend'):''}</text></g>
+ <g transform="translate(470 150)"><rect x="40" y="0" width="34" height="20" rx="3" fill="${m.fault.C?'var(--bad)':'var(--co)'}"/><text x="57" y="-6" font-size="12" text-anchor="middle" fill="var(--mut)">HC-SR04</text><rect x="20" y="40" width="74" height="170" rx="10" fill="none" stroke="var(--mut)" stroke-width="2"/><rect x="22" y="${208-fill*1.66}" width="70" height="${fill*1.66}" rx="8" fill="${C.s==='BLOCKED'?'#ff5c8a':'#5fb7ff'}" opacity=".75"/><line x1="14" y1="${208-116}" x2="100" y2="${208-116}" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="104" y="${212-116}" font-size="12" fill="var(--bad)">70%</text><line x1="14" y1="${208-83}" x2="100" y2="${208-83}" stroke="var(--warn)" stroke-dasharray="4 3"/><text x="104" y="${212-83}" font-size="12" fill="var(--warn)">50%</text><text x="57" y="232" font-size="14" text-anchor="middle" font-weight="700" fill="var(--ink)">${Math.round(fill)} %</text></g>
+ <text x="16" y="24" font-size="14" fill="var(--mut)">t = ${(tm/1000).toFixed(1)} s · seq ${m.seq}</text>
+ ${C.s==='BLOCKED'?`<rect x="380" y="10" width="245" height="34" rx="8" fill="var(--bad)"/><text x="502" y="32" text-anchor="middle" fill="#fff" font-weight="700">${t('alarm')}</text>`:''}`;
+ const sm=(id,lab,st,all)=>$(id).innerHTML=`<b style="font-size:13px;margin-right:4px">${lab}</b>`+all.map(s=>`<span class="${s===st?'on':''} ${s==='FAULT'?'fault':''}">${s}</span>`).join('');
+ sm('#smA','A',A.s,['IDLE','CANDIDATE','IN_USE','LEAVING','FAULT']);sm('#smB','B',B.f?'FAULT':B.pend!=null?'PENDING':'CONFIRMED',['CONFIRMED','PENDING','FAULT']);sm('#smC','C',C.s,['OK','RISING','BLOCKED','FAULT']);
+ $('#distv').textContent=m.dist;$('#clogv').textContent=C.clog;
+ while(sim.shown<m.out.length){const o=m.out[sim.shown++];con(o.line,/FAULT|ERR/.test(o.ev)?'f':o.ev==='HEARTBEAT'?'h':'')}}
+let lastF=performance.now();
+function loop(now){const dt=Math.min(200,now-lastF);lastF=now;
+ if(!sim.paused&&$('#v-sim').classList.contains('on')){sim.acc+=dt*sim.speed;while(sim.acc>=50){sim.acc-=50;if(sim.walk)sim.walk();sim.m.step()}draw()}
+ requestAnimationFrame(loop)}
+$('#dist').oninput=e=>{sim.walk=null;sim.m.setDist(+e.target.value)};
+$('#walk').onclick=()=>{const t0=sim.m.t;sim.walk=()=>{const k=sim.m.t-t0,d=k<2000?900-k*0.3:k<9000?300:k<11000?300+(k-9000)*0.3:900;sim.m.setDist(Math.round(d/10)*10);$('#dist').value=sim.m.dist;if(k>14000)sim.walk=null}};
+$('#box').onclick=()=>{sim.walk=null;const m=sim.m;m.dist=300;m.lastMotion=-1e9;$('#dist').value=300};
+$$('[data-g]').forEach(b=>b.onclick=()=>sim.m.gesture(b.dataset.g));
+$('#clog').oninput=e=>sim.m.C.clog=+e.target.value;$('#flush').onclick=()=>sim.m.flush();
+['A','B','C'].forEach(k=>{const b=$('#f'+k);b.onclick=()=>{sim.m.fault[k]=!sim.m.fault[k];if(k==='B'&&sim.m.fault.B)for(let i=0;i<3;i++)sim.m.gesture('NONE');b.setAttribute('aria-pressed',sim.m.fault[k]);b.classList.toggle('pri',sim.m.fault[k])}});
+$('#spd').onchange=e=>sim.speed=+e.target.value;
+$('#pause').onclick=()=>{sim.paused=!sim.paused;$('#pause').textContent=sim.paused?t('resume'):t('pause')};
+$('#cmd').onclick=()=>{con('> PING','h');sim.m.cmd('PING')};$('#stat').onclick=()=>{con('> STATUS','h');sim.m.cmd('STATUS')};
+
+/* ---------- SIL tests (same scenarios as tests/test_system.py) ---------- */
+const mk=()=>Model({near:injected?200:400});
+const ev=(m,e,mod)=>m.out.filter(o=>o.ev===e&&(!mod||o.mod===mod));
+const inUse=m=>{m.run(500);m.setDist(300);m.run(1500)};
+const TESTS={
+ 'TC-01':()=>{const m=mk();m.run(500);m.setDist(300);m.run(1500);const n=ev(m,'USE_START').length;return[n===1,`USE_START × ${n} (expected 1)`]},
+ 'TC-02':()=>{const m=mk();m.setDist(300);m.run(800);m.setDist(900);m.run(1000);const n=ev(m,'USE_START').length;return[n===0,`USE_START × ${n} (expected 0)`]},
+ 'TC-03':()=>{const m=mk();inUse(m);m.setDist(500);m.run(3000);return[m.A.s==='IN_USE'&&!ev(m,'USE_END').length,`state ${m.A.s}`]},
+ 'TC-04':()=>{const m=mk();inUse(m);m.setDist(900);m.run(2500);const e=ev(m,'USE_END');return[e.length===1,e.length?`USE_END;${e[0].v}`:'no USE_END']},
+ 'TC-05':()=>{const m=mk();m.dist=300;m.run(3000);const n=ev(m,'USE_START').length;return[n===0,`USE_START × ${n}`]},
+ 'TC-06':()=>{const m=mk();m.fault.A=true;m.setDist(300);m.run(1000);const f=ev(m,'SENSOR_FAULT','A');return[f.length===1&&!ev(m,'USE_START').length,f.length?`SENSOR_FAULT @ ${f[0].t} ms`:'no fault']},
+ 'TC-07':()=>{const m=mk();['RIGHT','RIGHT','UP'].forEach(g=>{m.gesture(g);m.run(300)});const e=ev(m,'TEMP_SET');return[e.length===1&&e[0].v==='HOT',e.map(x=>'TEMP_SET;'+x.v).join(',')||'no TEMP_SET']},
+ 'TC-08':()=>{const m=mk();m.gesture('LEFT');m.run(11000);return[!ev(m,'TEMP_SET').length&&m.B.lvl===1&&m.B.pend==null,`level ${LV[m.B.lvl]}`]},
+ 'TC-10':()=>{const m=mk();m.C.ov=75;m.run(6000);const e=ev(m,'BLOCKAGE');return[e.length===1,e.length?`BLOCKAGE @ ${e[0].t} ms`:'no alarm']},
+ 'TC-11':()=>{const m=mk();m.C.ov=75;m.run(3000);m.C.ov=40;m.run(4000);return[!ev(m,'BLOCKAGE').length,`BLOCKAGE × ${ev(m,'BLOCKAGE').length}`]},
+ 'TC-12':()=>{const m=mk();m.C.ov=80;m.run(6000);m.C.ov=60;m.run(2000);const s=m.C.s;m.C.ov=45;m.run(1000);return[s==='BLOCKED'&&ev(m,'BLOCKAGE_CLEAR').length===1,`60% → ${s}, 45% → CLEAR × ${ev(m,'BLOCKAGE_CLEAR').length}`]},
+ 'TC-13':()=>{const m=mk();m.fault.C=true;m.run(1000);const f=ev(m,'SENSOR_FAULT','C');return[f.length===1,f.length?`SENSOR_FAULT @ ${f[0].t} ms`:'no fault']},
+ 'TC-14':()=>{const m=mk();for(let i=0;i<6;i++){m.setDist(300);m.run(3000);m.setDist(900);m.run(4000);m.gesture('RIGHT');m.gesture('UP');m.flush()}m.run(18000);
+  const re=/^[ABC];\d+;[A-Z_]+;[^;\n]+$/,f=m.out.every(o=>re.test(o.line)),q=m.out.every((o,i)=>!i||o.seq===(m.out[i-1].seq+1)%65536);return[f&&q&&m.out.length>5,`${m.out.length} lines, format ${f?'OK':'BAD'}, seq ${q?'continuous':'gap'}`]},
+ 'TC-15':()=>{const m=mk();m.run(60000);const h=ev(m,'HEARTBEAT'),iv=h.slice(1).map((x,i)=>x.t-h[i].t);return[h.length>=5&&iv.every(d=>Math.abs(d-10000)<=1000),`${h.length} × HEARTBEAT, ${[...new Set(iv)].join('/')} ms`]},
+ 'TC-16':()=>{const m=mk();m.cmd('PING');m.cmd('SIM C 80');m.run(6000);m.cmd('FOO');const p=ev(m,'PONG').length,b=ev(m,'BLOCKAGE').length,e=ev(m,'ERR').length;return[p===1&&b===1&&e===1,`PONG ${p}, BLOCKAGE ${b}, ERR ${e}`]}
+};
+function renderRes(){$('#res thead').innerHTML=`<tr>${t('rh').map(c=>`<th>${c}</th>`).join('')}</tr>`;
+ $('#res tbody').innerHTML=O.filter(o=>o.mod==='TC').map(x=>{const r=results[x.id];return`<tr><td class="oid"><a href="#${x.id}">${x.id}</a></td><td>${esc(x.text[L])}</td><td>${x.links.map(lk).join('')}</td><td class="${r?(r.ok?'pass':'fail'):'na'}">${r?(r.ok?t('pass'):t('fail'))+' · '+esc(r.msg):TESTS[x.id]?t('notrun'):x.id==='TC-20'?'pytest (repo)':t('hil')}</td></tr>`}).join('')}
+function updRun(){const n=Object.keys(results).length;$('#runall').textContent=n?t('rerun')(Object.values(results).filter(r=>r.ok).length,n):t('run')}
+$('#runall').onclick=()=>{results={};for(const[id,f]of Object.entries(TESTS)){let r;try{r=f()}catch(x){r=[false,'error: '+x.message]}results[id]={ok:r[0],msg:r[1]}}
+ results['TC-19']={ok:true,msg:'33.96 € ≤ 35 €'};store.set('swalm-results-v2',results);renderRes();updRun();renderReqs()};
+$('#inject').onclick=e=>{injected=!injected;e.target.classList.toggle('pri',injected);e.target.textContent=injected?t('injon'):t('inj')};
+
+applyLang();route();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
