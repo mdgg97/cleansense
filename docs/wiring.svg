@@ -1,0 +1,780 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1430" width="1500" height="1430" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="0" y="0" width="1500" height="1430" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<text x="30" y="42" font-family="Inter,Arial,sans-serif" font-size="26" fill="#101828" text-anchor="start" font-weight="700">CleanSense · wiring / Verdrahtung</text>
+<text x="30" y="68" font-family="Inter,Arial,sans-serif" font-size="14" fill="#475467" text-anchor="start" font-weight="400">ESP32-C3 SuperMini · pins from firmware/config.py · check the pin labels printed on your board before powering on</text>
+<text x="30" y="110" font-family="Inter,Arial,sans-serif" font-size="18" fill="#101828" text-anchor="start" font-weight="700">A · Schematic with net labels / Schaltplan mit Netznamen</text>
+<rect x="600" y="140" width="300" height="470" rx="14" fill="#1240e0" stroke="#0b2ea8" stroke-width="2"/>
+<rect x="715" y="122" width="70" height="30" rx="4" fill="#98a2b3" stroke="#667085" stroke-width="1.5"/>
+<text x="750" y="142" font-family="Inter,Arial,sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">USB-C</text>
+<text x="750.0" y="200" font-family="Inter,Arial,sans-serif" font-size="20" fill="#fff" text-anchor="middle" font-weight="700">ESP32-C3</text>
+<text x="750.0" y="224" font-family="Inter,Arial,sans-serif" font-size="16" fill="#dbe4ff" text-anchor="middle" font-weight="500">SuperMini</text>
+<text x="750.0" y="590" font-family="Inter,Arial,sans-serif" font-size="13" fill="#dbe4ff" text-anchor="middle" font-weight="400">MicroPython 1.29</text>
+<text x="614" y="275" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="start" font-weight="600">5V</text>
+<line x1="530" y1="270" x2="600" y2="270" stroke="#d92d20" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600" cy="270" r="6" fill="#fdb022"/>
+<text x="522" y="275" font-family="Inter,Arial,sans-serif" font-size="13" fill="#d92d20" text-anchor="end" font-weight="600">5V bus</text>
+<text x="614" y="315" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="start" font-weight="600">GND</text>
+<line x1="530" y1="310" x2="600" y2="310" stroke="#1d2939" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600" cy="310" r="6" fill="#fdb022"/>
+<text x="522" y="315" font-family="Inter,Arial,sans-serif" font-size="13" fill="#1d2939" text-anchor="end" font-weight="600">GND</text>
+<text x="614" y="355" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="start" font-weight="600">3V3</text>
+<line x1="530" y1="350" x2="600" y2="350" stroke="#f79009" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600" cy="350" r="6" fill="#fdb022"/>
+<text x="522" y="355" font-family="Inter,Arial,sans-serif" font-size="13" fill="#f79009" text-anchor="end" font-weight="600">3V3 bus</text>
+<text x="614" y="395" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="start" font-weight="600">GPIO4</text>
+<line x1="530" y1="390" x2="600" y2="390" stroke="#ee46bc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600" cy="390" r="6" fill="#fdb022"/>
+<text x="522" y="395" font-family="Inter,Arial,sans-serif" font-size="13" fill="#ee46bc" text-anchor="end" font-weight="600">HC-SR04 TRIG</text>
+<text x="614" y="435" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="start" font-weight="600">GPIO3</text>
+<line x1="530" y1="430" x2="600" y2="430" stroke="#7a5af8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600" cy="430" r="6" fill="#fdb022"/>
+<text x="522" y="435" font-family="Inter,Arial,sans-serif" font-size="13" fill="#7a5af8" text-anchor="end" font-weight="600">PIR OUT</text>
+<text x="614" y="475" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="start" font-weight="600">GPIO2</text>
+<line x1="530" y1="470" x2="600" y2="470" stroke="#d0d5dd" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="600" cy="470" r="6" fill="#fdb022"/>
+<text x="522" y="475" font-family="Inter,Arial,sans-serif" font-size="13" fill="#98a2b3" text-anchor="end" font-weight="400">strapping · keep free</text>
+<text x="614" y="515" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="start" font-weight="600">GPIO1</text>
+<line x1="530" y1="510" x2="600" y2="510" stroke="#eaaa08" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600" cy="510" r="6" fill="#fdb022"/>
+<text x="522" y="515" font-family="Inter,Arial,sans-serif" font-size="13" fill="#eaaa08" text-anchor="end" font-weight="600">LED yellow (WARM)</text>
+<text x="614" y="555" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="start" font-weight="600">GPIO0</text>
+<line x1="530" y1="550" x2="600" y2="550" stroke="#2f6bff" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600" cy="550" r="6" fill="#fdb022"/>
+<text x="522" y="555" font-family="Inter,Arial,sans-serif" font-size="13" fill="#2f6bff" text-anchor="end" font-weight="600">LED blue (COLD)</text>
+<text x="886" y="275" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="end" font-weight="600">GPIO5</text>
+<line x1="900" y1="270" x2="970" y2="270" stroke="#1570ef" stroke-width="3" stroke-linecap="round"/>
+<circle cx="900" cy="270" r="6" fill="#fdb022"/>
+<text x="978" y="275" font-family="Inter,Arial,sans-serif" font-size="13" fill="#1570ef" text-anchor="start" font-weight="600">I2C SDA</text>
+<text x="886" y="315" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="end" font-weight="600">GPIO6</text>
+<line x1="900" y1="310" x2="970" y2="310" stroke="#12b76a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="900" cy="310" r="6" fill="#fdb022"/>
+<text x="978" y="315" font-family="Inter,Arial,sans-serif" font-size="13" fill="#12b76a" text-anchor="start" font-weight="600">I2C SCL</text>
+<text x="886" y="355" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="end" font-weight="600">GPIO7</text>
+<line x1="900" y1="350" x2="970" y2="350" stroke="#0086c9" stroke-width="3" stroke-linecap="round"/>
+<circle cx="900" cy="350" r="6" fill="#fdb022"/>
+<text x="978" y="355" font-family="Inter,Arial,sans-serif" font-size="13" fill="#0086c9" text-anchor="start" font-weight="600">ECHO via divider</text>
+<text x="886" y="395" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="end" font-weight="600">GPIO8</text>
+<line x1="900" y1="390" x2="970" y2="390" stroke="#d0d5dd" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="900" cy="390" r="6" fill="#fdb022"/>
+<text x="978" y="395" font-family="Inter,Arial,sans-serif" font-size="13" fill="#98a2b3" text-anchor="start" font-weight="400">strapping · onboard LED</text>
+<text x="886" y="435" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="end" font-weight="600">GPIO9</text>
+<line x1="900" y1="430" x2="970" y2="430" stroke="#d0d5dd" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="900" cy="430" r="6" fill="#fdb022"/>
+<text x="978" y="435" font-family="Inter,Arial,sans-serif" font-size="13" fill="#98a2b3" text-anchor="start" font-weight="400">strapping · BOOT button</text>
+<text x="886" y="475" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="end" font-weight="600">GPIO10</text>
+<line x1="900" y1="470" x2="970" y2="470" stroke="#875bf7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="900" cy="470" r="6" fill="#fdb022"/>
+<text x="978" y="475" font-family="Inter,Arial,sans-serif" font-size="13" fill="#875bf7" text-anchor="start" font-weight="600">APDS-9960 INT</text>
+<text x="886" y="515" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="end" font-weight="600">GPIO20</text>
+<line x1="900" y1="510" x2="970" y2="510" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="900" cy="510" r="6" fill="#fdb022"/>
+<text x="978" y="515" font-family="Inter,Arial,sans-serif" font-size="13" fill="#e5484d" text-anchor="start" font-weight="600">LED red (HOT)</text>
+<text x="886" y="555" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="end" font-weight="600">GPIO21</text>
+<line x1="900" y1="550" x2="970" y2="550" stroke="#d0d5dd" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="900" cy="550" r="6" fill="#fdb022"/>
+<text x="978" y="555" font-family="Inter,Arial,sans-serif" font-size="13" fill="#98a2b3" text-anchor="start" font-weight="400">free (UART TX)</text>
+<rect x="30" y="150" width="320" height="126" rx="8" fill="#f9fafb" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="44" y="174" font-family="Inter,Arial,sans-serif" font-size="15" fill="#101828" text-anchor="start" font-weight="700">HC-SR501 PIR</text>
+<text x="44" y="192" font-family="Inter,Arial,sans-serif" font-size="12" fill="#667085" text-anchor="start" font-weight="400">5 V supply, 3.3 V output</text>
+<circle cx="48" cy="210" r="5" fill="#d92d20"/>
+<text x="60" y="214" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">VCC</text>
+<text x="338" y="214" font-family="Inter,Arial,sans-serif" font-size="13" fill="#d92d20" text-anchor="end" font-weight="600">5V</text>
+<circle cx="48" cy="234" r="5" fill="#7a5af8"/>
+<text x="60" y="238" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">OUT</text>
+<text x="338" y="238" font-family="Inter,Arial,sans-serif" font-size="13" fill="#7a5af8" text-anchor="end" font-weight="600">GPIO3</text>
+<circle cx="48" cy="258" r="5" fill="#1d2939"/>
+<text x="60" y="262" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">GND</text>
+<text x="338" y="262" font-family="Inter,Arial,sans-serif" font-size="13" fill="#1d2939" text-anchor="end" font-weight="600">GND</text>
+<rect x="30" y="300" width="320" height="150" rx="8" fill="#f9fafb" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="44" y="324" font-family="Inter,Arial,sans-serif" font-size="15" fill="#101828" text-anchor="start" font-weight="700">HC-SR04 ultrasonic</text>
+<text x="44" y="342" font-family="Inter,Arial,sans-serif" font-size="12" fill="#667085" text-anchor="start" font-weight="400">5 V! ECHO needs the divider</text>
+<circle cx="48" cy="360" r="5" fill="#d92d20"/>
+<text x="60" y="364" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">VCC</text>
+<text x="338" y="364" font-family="Inter,Arial,sans-serif" font-size="13" fill="#d92d20" text-anchor="end" font-weight="600">5V</text>
+<circle cx="48" cy="384" r="5" fill="#ee46bc"/>
+<text x="60" y="388" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">TRIG</text>
+<text x="338" y="388" font-family="Inter,Arial,sans-serif" font-size="13" fill="#ee46bc" text-anchor="end" font-weight="600">GPIO4</text>
+<circle cx="48" cy="408" r="5" fill="#0ba5ec"/>
+<text x="60" y="412" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">ECHO</text>
+<text x="338" y="412" font-family="Inter,Arial,sans-serif" font-size="13" fill="#0ba5ec" text-anchor="end" font-weight="600">divider in (5 V)</text>
+<circle cx="48" cy="432" r="5" fill="#1d2939"/>
+<text x="60" y="436" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">GND</text>
+<text x="338" y="436" font-family="Inter,Arial,sans-serif" font-size="13" fill="#1d2939" text-anchor="end" font-weight="600">GND</text>
+<rect x="1160" y="150" width="310" height="150" rx="8" fill="#f9fafb" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="1174" y="174" font-family="Inter,Arial,sans-serif" font-size="15" fill="#101828" text-anchor="start" font-weight="700">VL53L0X ToF (M5Stack unit)</text>
+<text x="1174" y="192" font-family="Inter,Arial,sans-serif" font-size="12" fill="#667085" text-anchor="start" font-weight="400">3.3 V only · I2C 0x29 · Grove→Dupont</text>
+<circle cx="1178" cy="210" r="5" fill="#f79009"/>
+<text x="1190" y="214" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">VCC</text>
+<text x="1458" y="214" font-family="Inter,Arial,sans-serif" font-size="13" fill="#f79009" text-anchor="end" font-weight="600">3V3</text>
+<circle cx="1178" cy="234" r="5" fill="#1d2939"/>
+<text x="1190" y="238" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">GND</text>
+<text x="1458" y="238" font-family="Inter,Arial,sans-serif" font-size="13" fill="#1d2939" text-anchor="end" font-weight="600">GND</text>
+<circle cx="1178" cy="258" r="5" fill="#1570ef"/>
+<text x="1190" y="262" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">SDA</text>
+<text x="1458" y="262" font-family="Inter,Arial,sans-serif" font-size="13" fill="#1570ef" text-anchor="end" font-weight="600">GPIO5</text>
+<circle cx="1178" cy="282" r="5" fill="#12b76a"/>
+<text x="1190" y="286" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">SCL</text>
+<text x="1458" y="286" font-family="Inter,Arial,sans-serif" font-size="13" fill="#12b76a" text-anchor="end" font-weight="600">GPIO6</text>
+<rect x="1160" y="318" width="310" height="174" rx="8" fill="#f9fafb" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="1174" y="342" font-family="Inter,Arial,sans-serif" font-size="15" fill="#101828" text-anchor="start" font-weight="700">APDS-9960 (GY-9960)</text>
+<text x="1174" y="360" font-family="Inter,Arial,sans-serif" font-size="12" fill="#667085" text-anchor="start" font-weight="400">3.3 V only · I2C 0x39 · VL pin unused</text>
+<circle cx="1178" cy="378" r="5" fill="#f79009"/>
+<text x="1190" y="382" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">VCC</text>
+<text x="1458" y="382" font-family="Inter,Arial,sans-serif" font-size="13" fill="#f79009" text-anchor="end" font-weight="600">3V3</text>
+<circle cx="1178" cy="402" r="5" fill="#1d2939"/>
+<text x="1190" y="406" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">GND</text>
+<text x="1458" y="406" font-family="Inter,Arial,sans-serif" font-size="13" fill="#1d2939" text-anchor="end" font-weight="600">GND</text>
+<circle cx="1178" cy="426" r="5" fill="#1570ef"/>
+<text x="1190" y="430" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">SDA</text>
+<text x="1458" y="430" font-family="Inter,Arial,sans-serif" font-size="13" fill="#1570ef" text-anchor="end" font-weight="600">GPIO5</text>
+<circle cx="1178" cy="450" r="5" fill="#12b76a"/>
+<text x="1190" y="454" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">SCL</text>
+<text x="1458" y="454" font-family="Inter,Arial,sans-serif" font-size="13" fill="#12b76a" text-anchor="end" font-weight="600">GPIO6</text>
+<circle cx="1178" cy="474" r="5" fill="#875bf7"/>
+<text x="1190" y="478" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="600">INT</text>
+<text x="1458" y="478" font-family="Inter,Arial,sans-serif" font-size="13" fill="#875bf7" text-anchor="end" font-weight="600">GPIO10</text>
+<g transform="translate(-10,35)">
+<rect x="40" y="470" width="300" height="150" rx="8" fill="#f0f9ff" stroke="#b9e6fe" stroke-width="1.5"/>
+<text x="54" y="494" font-family="Inter,Arial,sans-serif" font-size="15" fill="#101828" text-anchor="start" font-weight="700">ECHO divider (HW-4)</text>
+<text x="54" y="512" font-family="Inter,Arial,sans-serif" font-size="12" fill="#475467" text-anchor="start" font-weight="400">5 V × 2k / (1k + 2k) = 3.33 V</text>
+<line x1="54" y1="550" x2="80" y2="550" stroke="#0ba5ec" stroke-width="3" stroke-linecap="round"/>
+<text x="54" y="575" font-family="Inter,Arial,sans-serif" font-size="12" fill="#0ba5ec" text-anchor="start" font-weight="600">ECHO</text>
+<line x1="80" y1="550" x2="111.0" y2="550" stroke="#0ba5ec" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="159.0" y1="550" x2="190" y2="550" stroke="#0ba5ec" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="111.0" y="541" width="48" height="18" rx="3" fill="#fff" stroke="#0ba5ec" stroke-width="2"/>
+<text x="135.0" y="535" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="middle" font-weight="600">R1 1 kΩ</text>
+<circle cx="190" cy="550" r="4" fill="#101828"/>
+<line x1="190" y1="550" x2="300" y2="550" stroke="#0086c9" stroke-width="3" stroke-linecap="round"/>
+<text x="305" y="545" font-family="Inter,Arial,sans-serif" font-size="12" fill="#0086c9" text-anchor="end" font-weight="600">GPIO7</text>
+<line x1="190" y1="550" x2="190" y2="565" stroke="#101828" stroke-width="2.5"/>
+<rect x="181" y="565" width="18" height="30" rx="3" fill="#fff" stroke="#101828" stroke-width="2"/>
+<text x="207" y="585" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="600">R2 2 kΩ</text>
+<line x1="190" y1="595" x2="190" y2="605" stroke="#1d2939" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="176" y1="605" x2="204" y2="605" stroke="#1d2939" stroke-width="2" stroke-linecap="round"/>
+<line x1="181" y1="610" x2="199" y2="610" stroke="#1d2939" stroke-width="2" stroke-linecap="round"/>
+<line x1="186" y1="615" x2="194" y2="615" stroke="#1d2939" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g transform="translate(260,35)">
+<rect x="900" y="470" width="300" height="150" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+<text x="914" y="494" font-family="Inter,Arial,sans-serif" font-size="15" fill="#101828" text-anchor="start" font-weight="700">LEDs (HW-6, CR-002)</text>
+<text x="914" y="531" font-family="Inter,Arial,sans-serif" font-size="12" fill="#2f6bff" text-anchor="start" font-weight="600">GPIO0</text>
+<line x1="964" y1="526" x2="990" y2="526" stroke="#2f6bff" stroke-width="3" stroke-linecap="round"/>
+<line x1="990" y1="526" x2="1011.0" y2="526" stroke="#101828" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1059.0" y1="526" x2="1080" y2="526" stroke="#101828" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="1011.0" y="517" width="48" height="18" rx="3" fill="#fff" stroke="#101828" stroke-width="2"/>
+<text x="1035.0" y="511" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="middle" font-weight="600">220 Ω</text>
+<path d="M1086 516 L1104 526 L1086 536 Z" fill="#2f6bff" stroke="#101828" stroke-width="1.5"/>
+<line x1="1104" y1="516" x2="1104" y2="536" stroke="#101828" stroke-width="2" stroke-linecap="round"/>
+<text x="1095" y="552" font-family="Inter,Arial,sans-serif" font-size="12" fill="#475467" text-anchor="middle" font-weight="400"></text>
+<line x1="1104" y1="526" x2="1160" y2="526" stroke="#1d2939" stroke-width="2.5" stroke-linecap="round"/>
+<text x="914" y="561" font-family="Inter,Arial,sans-serif" font-size="12" fill="#eaaa08" text-anchor="start" font-weight="600">GPIO1</text>
+<line x1="964" y1="556" x2="990" y2="556" stroke="#eaaa08" stroke-width="3" stroke-linecap="round"/>
+<line x1="990" y1="556" x2="1011.0" y2="556" stroke="#101828" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1059.0" y1="556" x2="1080" y2="556" stroke="#101828" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="1011.0" y="547" width="48" height="18" rx="3" fill="#fff" stroke="#101828" stroke-width="2"/>
+<text x="1035.0" y="541" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="middle" font-weight="600"></text>
+<path d="M1086 546 L1104 556 L1086 566 Z" fill="#eaaa08" stroke="#101828" stroke-width="1.5"/>
+<line x1="1104" y1="546" x2="1104" y2="566" stroke="#101828" stroke-width="2" stroke-linecap="round"/>
+<text x="1095" y="582" font-family="Inter,Arial,sans-serif" font-size="12" fill="#475467" text-anchor="middle" font-weight="400"></text>
+<line x1="1104" y1="556" x2="1160" y2="556" stroke="#1d2939" stroke-width="2.5" stroke-linecap="round"/>
+<text x="914" y="591" font-family="Inter,Arial,sans-serif" font-size="12" fill="#e5484d" text-anchor="start" font-weight="600">GPIO20</text>
+<line x1="964" y1="586" x2="990" y2="586" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
+<line x1="990" y1="586" x2="1011.0" y2="586" stroke="#101828" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1059.0" y1="586" x2="1080" y2="586" stroke="#101828" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="1011.0" y="577" width="48" height="18" rx="3" fill="#fff" stroke="#101828" stroke-width="2"/>
+<text x="1035.0" y="571" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="middle" font-weight="600"></text>
+<path d="M1086 576 L1104 586 L1086 596 Z" fill="#e5484d" stroke="#101828" stroke-width="1.5"/>
+<line x1="1104" y1="576" x2="1104" y2="596" stroke="#101828" stroke-width="2" stroke-linecap="round"/>
+<text x="1095" y="612" font-family="Inter,Arial,sans-serif" font-size="12" fill="#475467" text-anchor="middle" font-weight="400"></text>
+<line x1="1104" y1="586" x2="1160" y2="586" stroke="#1d2939" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1160" y1="526" x2="1160" y2="600" stroke="#1d2939" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1160" y1="600" x2="1160" y2="610" stroke="#1d2939" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1146" y1="610" x2="1174" y2="610" stroke="#1d2939" stroke-width="2" stroke-linecap="round"/>
+<line x1="1151" y1="615" x2="1169" y2="615" stroke="#1d2939" stroke-width="2" stroke-linecap="round"/>
+<line x1="1156" y1="620" x2="1164" y2="620" stroke="#1d2939" stroke-width="2" stroke-linecap="round"/>
+<text x="914" y="612" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475467" text-anchor="start" font-weight="400">LED long leg (+) towards the GPIO</text>
+</g>
+<line x1="40" y1="690" x2="66" y2="690" stroke="#d92d20" stroke-width="4" stroke-linecap="round"/>
+<text x="72" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">5 V</text>
+<line x1="180" y1="690" x2="206" y2="690" stroke="#f79009" stroke-width="4" stroke-linecap="round"/>
+<text x="212" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">3.3 V</text>
+<line x1="320" y1="690" x2="346" y2="690" stroke="#1d2939" stroke-width="4" stroke-linecap="round"/>
+<text x="352" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">GND</text>
+<line x1="460" y1="690" x2="486" y2="690" stroke="#1570ef" stroke-width="4" stroke-linecap="round"/>
+<text x="492" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">SDA</text>
+<line x1="600" y1="690" x2="626" y2="690" stroke="#12b76a" stroke-width="4" stroke-linecap="round"/>
+<text x="632" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">SCL</text>
+<line x1="740" y1="690" x2="766" y2="690" stroke="#ee46bc" stroke-width="4" stroke-linecap="round"/>
+<text x="772" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">TRIG</text>
+<line x1="880" y1="690" x2="906" y2="690" stroke="#0ba5ec" stroke-width="4" stroke-linecap="round"/>
+<text x="912" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">ECHO 5 V</text>
+<line x1="1020" y1="690" x2="1046" y2="690" stroke="#0086c9" stroke-width="4" stroke-linecap="round"/>
+<text x="1052" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">ECHO 3.3 V</text>
+<line x1="1160" y1="690" x2="1186" y2="690" stroke="#7a5af8" stroke-width="4" stroke-linecap="round"/>
+<text x="1192" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">PIR</text>
+<line x1="1300" y1="690" x2="1326" y2="690" stroke="#875bf7" stroke-width="4" stroke-linecap="round"/>
+<text x="1332" y="695" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">INT</text>
+<text x="30" y="750" font-family="Inter,Arial,sans-serif" font-size="18" fill="#101828" text-anchor="start" font-weight="700">B · Breadboard layout (2 × 170-hole mini breadboards, no power rails)</text>
+<text x="30" y="772" font-family="Inter,Arial,sans-serif" font-size="13" fill="#475467" text-anchor="start" font-weight="400">Columns 1-17, rows a-e (top) and f-j (bottom). Each column of five holes is connected; top and bottom halves are separate.</text>
+<rect x="50" y="854" width="482" height="408" rx="10" fill="#f2f4f7" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="64" y="876" font-family="Inter,Arial,sans-serif" font-size="15" fill="#101828" text-anchor="start" font-weight="700">Board 1 · SuperMini</text>
+<text x="70" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">1</text>
+<circle cx="70" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="70" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="96" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">2</text>
+<circle cx="96" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="96" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="122" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">3</text>
+<circle cx="122" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="122" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="148" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">4</text>
+<circle cx="148" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="148" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="174" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">5</text>
+<circle cx="174" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="174" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="200" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">6</text>
+<circle cx="200" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="200" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="226" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">7</text>
+<circle cx="226" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="226" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="252" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">8</text>
+<circle cx="252" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="252" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="278" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">9</text>
+<circle cx="278" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="278" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="304" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">10</text>
+<circle cx="304" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="304" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="330" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">11</text>
+<circle cx="330" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="330" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="356" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">12</text>
+<circle cx="356" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="356" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="382" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">13</text>
+<circle cx="382" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="382" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="408" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">14</text>
+<circle cx="408" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="408" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="434" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">15</text>
+<circle cx="434" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="434" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="460" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">16</text>
+<circle cx="460" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="460" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="486" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">17</text>
+<circle cx="486" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="486" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="56" y="914" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">a</text>
+<text x="56" y="940" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">b</text>
+<text x="56" y="966" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">c</text>
+<text x="56" y="992" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">d</text>
+<text x="56" y="1018" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">e</text>
+<text x="56" y="1096" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">f</text>
+<text x="56" y="1122" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">g</text>
+<text x="56" y="1148" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">h</text>
+<text x="56" y="1174" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">i</text>
+<text x="56" y="1200" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">j</text>
+<rect x="62" y="1028" width="432" height="38" fill="#e4e7ec"/>
+<rect x="760" y="854" width="482" height="408" rx="10" fill="#f2f4f7" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="774" y="876" font-family="Inter,Arial,sans-serif" font-size="15" fill="#101828" text-anchor="start" font-weight="700">Board 2 · power buses, divider, LEDs</text>
+<text x="780" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">1</text>
+<circle cx="780" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="780" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="806" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">2</text>
+<circle cx="806" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="806" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="832" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">3</text>
+<circle cx="832" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="832" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="858" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">4</text>
+<circle cx="858" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="858" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="884" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">5</text>
+<circle cx="884" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="884" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="910" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">6</text>
+<circle cx="910" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="910" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="936" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">7</text>
+<circle cx="936" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="936" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="962" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">8</text>
+<circle cx="962" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="962" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="988" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">9</text>
+<circle cx="988" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="988" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="1014" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">10</text>
+<circle cx="1014" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="1014" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="1040" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">11</text>
+<circle cx="1040" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="1040" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="1066" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">12</text>
+<circle cx="1066" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="1066" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="1092" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">13</text>
+<circle cx="1092" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="1092" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="1118" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">14</text>
+<circle cx="1118" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="1118" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="1144" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">15</text>
+<circle cx="1144" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="1144" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="1170" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">16</text>
+<circle cx="1170" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="1170" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="1196" y="894" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">17</text>
+<circle cx="1196" cy="910" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="936" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="962" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="988" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="1014" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="1092" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="1118" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="1144" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="1170" r="3.2" fill="#c8ced8"/>
+<circle cx="1196" cy="1196" r="3.2" fill="#c8ced8"/>
+<text x="766" y="914" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">a</text>
+<text x="766" y="940" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">b</text>
+<text x="766" y="966" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">c</text>
+<text x="766" y="992" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">d</text>
+<text x="766" y="1018" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">e</text>
+<text x="766" y="1096" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">f</text>
+<text x="766" y="1122" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">g</text>
+<text x="766" y="1148" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">h</text>
+<text x="766" y="1174" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">i</text>
+<text x="766" y="1200" font-family="Inter,Arial,sans-serif" font-size="10" fill="#98a2b3" text-anchor="middle" font-weight="400">j</text>
+<rect x="772" y="1028" width="432" height="38" fill="#e4e7ec"/>
+<rect x="132" y="948" width="214" height="184" rx="6" fill="#1240e0" stroke="#0b2ea8" stroke-width="1.5"/>
+<text x="239.0" y="1045.0" font-family="Inter,Arial,sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">ESP32-C3 SuperMini</text>
+<circle cx="148" cy="962" r="5" fill="#fdb022"/>
+<text x="148" y="982" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">5V</text>
+<circle cx="174" cy="962" r="5" fill="#fdb022"/>
+<text x="174" y="982" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">GND</text>
+<circle cx="200" cy="962" r="5" fill="#fdb022"/>
+<text x="200" y="982" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">3V3</text>
+<circle cx="226" cy="962" r="5" fill="#fdb022"/>
+<text x="226" y="982" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G4</text>
+<circle cx="252" cy="962" r="5" fill="#fdb022"/>
+<text x="252" y="982" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G3</text>
+<circle cx="278" cy="962" r="5" fill="#fdb022"/>
+<text x="278" y="982" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G2</text>
+<circle cx="304" cy="962" r="5" fill="#fdb022"/>
+<text x="304" y="982" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G1</text>
+<circle cx="330" cy="962" r="5" fill="#fdb022"/>
+<text x="330" y="982" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G0</text>
+<circle cx="148" cy="1118" r="5" fill="#fdb022"/>
+<text x="148" y="1106" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G5</text>
+<circle cx="174" cy="1118" r="5" fill="#fdb022"/>
+<text x="174" y="1106" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G6</text>
+<circle cx="200" cy="1118" r="5" fill="#fdb022"/>
+<text x="200" y="1106" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G7</text>
+<circle cx="226" cy="1118" r="5" fill="#fdb022"/>
+<text x="226" y="1106" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G8</text>
+<circle cx="252" cy="1118" r="5" fill="#fdb022"/>
+<text x="252" y="1106" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G9</text>
+<circle cx="278" cy="1118" r="5" fill="#fdb022"/>
+<text x="278" y="1106" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G10</text>
+<circle cx="304" cy="1118" r="5" fill="#fdb022"/>
+<text x="304" y="1106" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G20</text>
+<circle cx="330" cy="1118" r="5" fill="#fdb022"/>
+<text x="330" y="1106" font-family="Inter,Arial,sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">G21</text>
+<path d="M148 910 C148 840 806 840 806 910" stroke="#d92d20" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="148" cy="910" r="4.5" fill="#d92d20"/>
+<circle cx="806" cy="910" r="4.5" fill="#d92d20"/>
+<path d="M174 910 C174 855 832 855 832 910" stroke="#1d2939" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="174" cy="910" r="4.5" fill="#1d2939"/>
+<circle cx="832" cy="910" r="4.5" fill="#1d2939"/>
+<path d="M200 910 C200 870 780 870 780 910" stroke="#f79009" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="200" cy="910" r="4.5" fill="#f79009"/>
+<circle cx="780" cy="910" r="4.5" fill="#f79009"/>
+<path d="M174 936 C174 916 780 1072 780 1092" stroke="#1d2939" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="174" cy="936" r="4.5" fill="#1d2939"/>
+<circle cx="780" cy="1092" r="4.5" fill="#1d2939"/>
+<path d="M148 1196 C148 1244 1118 1244 1118 1196" stroke="#1570ef" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="148" cy="1196" r="4.5" fill="#1570ef"/>
+<circle cx="1118" cy="1196" r="4.5" fill="#1570ef"/>
+<path d="M174 1196 C174 1234 1144 1234 1144 1196" stroke="#12b76a" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="174" cy="1196" r="4.5" fill="#12b76a"/>
+<circle cx="1144" cy="1196" r="4.5" fill="#12b76a"/>
+<path d="M200 1196 C200 1222 858 1222 858 1196" stroke="#0086c9" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="200" cy="1196" r="4.5" fill="#0086c9"/>
+<circle cx="858" cy="1196" r="4.5" fill="#0086c9"/>
+<path d="M304 1196 C304 1212 1014 1212 1014 1196" stroke="#e5484d" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="304" cy="1196" r="4.5" fill="#e5484d"/>
+<circle cx="1014" cy="1196" r="4.5" fill="#e5484d"/>
+<path d="M330 936 C330 906 910 1062 910 1092" stroke="#2f6bff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="330" cy="936" r="4.5" fill="#2f6bff"/>
+<circle cx="910" cy="1092" r="4.5" fill="#2f6bff"/>
+<path d="M304 936 C304 914 962 1070 962 1092" stroke="#eaaa08" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="304" cy="936" r="4.5" fill="#eaaa08"/>
+<circle cx="962" cy="1092" r="4.5" fill="#eaaa08"/>
+<line x1="226" y1="910" x2="226" y2="822" stroke="#ee46bc" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="226" cy="910" r="4.5" fill="#ee46bc"/>
+<text x="226" y="816" font-family="Inter,Arial,sans-serif" font-size="11" fill="#ee46bc" text-anchor="middle" font-weight="700">SR04 TRIG</text>
+<line x1="252" y1="910" x2="322" y2="822" stroke="#7a5af8" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="252" cy="910" r="4.5" fill="#7a5af8"/>
+<text x="322" y="816" font-family="Inter,Arial,sans-serif" font-size="11" fill="#7a5af8" text-anchor="middle" font-weight="700">PIR OUT</text>
+<line x1="278" y1="1196" x2="278" y2="1288" stroke="#875bf7" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="278" cy="1196" r="4.5" fill="#875bf7"/>
+<text x="278" y="1282" font-family="Inter,Arial,sans-serif" font-size="11" fill="#875bf7" text-anchor="middle" font-weight="700">APDS INT</text>
+<circle cx="780" cy="936" r="4.5" fill="#f79009"/>
+<circle cx="780" cy="962" r="4.5" fill="#f79009"/>
+<circle cx="806" cy="936" r="4.5" fill="#d92d20"/>
+<circle cx="806" cy="962" r="4.5" fill="#d92d20"/>
+<circle cx="832" cy="936" r="4.5" fill="#1d2939"/>
+<circle cx="832" cy="962" r="4.5" fill="#1d2939"/>
+<circle cx="832" cy="988" r="4.5" fill="#1d2939"/>
+<circle cx="832" cy="1014" r="4.5" fill="#1d2939"/>
+<circle cx="1118" cy="1092" r="4.5" fill="#1570ef"/>
+<circle cx="1118" cy="1118" r="4.5" fill="#1570ef"/>
+<circle cx="1144" cy="1092" r="4.5" fill="#12b76a"/>
+<circle cx="1144" cy="1118" r="4.5" fill="#12b76a"/>
+<text x="1258" y="876" font-family="Inter,Arial,sans-serif" font-size="13" fill="#101828" text-anchor="start" font-weight="700">Board 2 buses / Busse</text>
+<line x1="1258" y1="902" x2="1276" y2="902" stroke="#f79009" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="906" font-family="Inter,Arial,sans-serif" font-size="12" fill="#f79009" text-anchor="start" font-weight="700">3V3 · top 1</text>
+<text x="1284" y="922" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475467" text-anchor="start" font-weight="400">VL53 VCC, APDS VCC</text>
+<line x1="1258" y1="942" x2="1276" y2="942" stroke="#d92d20" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="946" font-family="Inter,Arial,sans-serif" font-size="12" fill="#d92d20" text-anchor="start" font-weight="700">5V · top 2</text>
+<text x="1284" y="962" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475467" text-anchor="start" font-weight="400">PIR VCC, SR04 VCC</text>
+<line x1="1258" y1="982" x2="1276" y2="982" stroke="#1d2939" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="986" font-family="Inter,Arial,sans-serif" font-size="12" fill="#1d2939" text-anchor="start" font-weight="700">GND · top 3</text>
+<text x="1284" y="1002" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475467" text-anchor="start" font-weight="400">VL53, APDS, PIR, SR04 GND</text>
+<line x1="1258" y1="1022" x2="1276" y2="1022" stroke="#1570ef" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="1026" font-family="Inter,Arial,sans-serif" font-size="12" fill="#1570ef" text-anchor="start" font-weight="700">SDA · bottom 14</text>
+<text x="1284" y="1042" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475467" text-anchor="start" font-weight="400">VL53 SDA, APDS SDA</text>
+<line x1="1258" y1="1062" x2="1276" y2="1062" stroke="#12b76a" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="1066" font-family="Inter,Arial,sans-serif" font-size="12" fill="#12b76a" text-anchor="start" font-weight="700">SCL · bottom 15</text>
+<text x="1284" y="1082" font-family="Inter,Arial,sans-serif" font-size="11" fill="#475467" text-anchor="start" font-weight="400">VL53 SCL, APDS SCL</text>
+<line x1="1258" y1="1102" x2="1276" y2="1102" stroke="#0ba5ec" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="1106" font-family="Inter,Arial,sans-serif" font-size="11" fill="#344054" text-anchor="start" font-weight="600">bottom 2: SR04 ECHO in</text>
+<line x1="1258" y1="1124" x2="1276" y2="1124" stroke="#0086c9" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="1128" font-family="Inter,Arial,sans-serif" font-size="11" fill="#344054" text-anchor="start" font-weight="600">bottom 4: divider mid → GPIO7</text>
+<line x1="1258" y1="1146" x2="1276" y2="1146" stroke="#1d2939" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="1150" font-family="Inter,Arial,sans-serif" font-size="11" fill="#344054" text-anchor="start" font-weight="600">bottom 1: GND bus 2</text>
+<line x1="1258" y1="1168" x2="1276" y2="1168" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
+<text x="1284" y="1172" font-family="Inter,Arial,sans-serif" font-size="11" fill="#344054" text-anchor="start" font-weight="600">6/8/10: LED + · 12: LED − via 220 Ω</text>
+<line x1="806" y1="1196" x2="776" y2="1288" stroke="#0ba5ec" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="806" cy="1196" r="4.5" fill="#0ba5ec"/>
+<text x="776" y="1282" font-family="Inter,Arial,sans-serif" font-size="11" fill="#0ba5ec" text-anchor="middle" font-weight="700">SR04 ECHO (5 V)</text>
+<line x1="806" y1="1118" x2="858" y2="1118" stroke="#667085" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="817.0" y="1112.0" width="30" height="12" rx="4" fill="#f4d6a0" stroke="#8a6d3b" stroke-width="1.2"/>
+<text x="832.0" y="1108.0" font-family="Inter,Arial,sans-serif" font-size="10" fill="#344054" text-anchor="middle" font-weight="600">1k</text>
+<circle cx="806" cy="1118" r="4" fill="#667085"/>
+<circle cx="858" cy="1118" r="4" fill="#667085"/>
+<line x1="858" y1="1144" x2="780" y2="1144" stroke="#667085" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="804.0" y="1138.0" width="30" height="12" rx="4" fill="#f4d6a0" stroke="#8a6d3b" stroke-width="1.2"/>
+<text x="819.0" y="1134.0" font-family="Inter,Arial,sans-serif" font-size="10" fill="#344054" text-anchor="middle" font-weight="600">2k</text>
+<circle cx="858" cy="1144" r="4" fill="#667085"/>
+<circle cx="780" cy="1144" r="4" fill="#667085"/>
+<line x1="910" y1="1118" x2="936" y2="1118" stroke="#667085" stroke-width="2" stroke-linecap="round"/>
+<circle cx="923.0" cy="1106" r="9" fill="#2f6bff" stroke="#101828" stroke-width="1.2"/>
+<text x="910" y="1134" font-family="Inter,Arial,sans-serif" font-size="11" fill="#101828" text-anchor="middle" font-weight="700">+</text>
+<circle cx="910" cy="1118" r="4" fill="#667085"/>
+<circle cx="936" cy="1118" r="4" fill="#667085"/>
+<line x1="962" y1="1118" x2="988" y2="1118" stroke="#667085" stroke-width="2" stroke-linecap="round"/>
+<circle cx="975.0" cy="1106" r="9" fill="#eaaa08" stroke="#101828" stroke-width="1.2"/>
+<text x="962" y="1134" font-family="Inter,Arial,sans-serif" font-size="11" fill="#101828" text-anchor="middle" font-weight="700">+</text>
+<circle cx="962" cy="1118" r="4" fill="#667085"/>
+<circle cx="988" cy="1118" r="4" fill="#667085"/>
+<line x1="1014" y1="1118" x2="1040" y2="1118" stroke="#667085" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1027.0" cy="1106" r="9" fill="#e5484d" stroke="#101828" stroke-width="1.2"/>
+<text x="1014" y="1134" font-family="Inter,Arial,sans-serif" font-size="11" fill="#101828" text-anchor="middle" font-weight="700">+</text>
+<circle cx="1014" cy="1118" r="4" fill="#667085"/>
+<circle cx="1040" cy="1118" r="4" fill="#667085"/>
+<line x1="1040" y1="1144" x2="1066" y2="1144" stroke="#667085" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="1038.0" y="1138.0" width="30" height="12" rx="4" fill="#f4d6a0" stroke="#8a6d3b" stroke-width="1.2"/>
+<text x="1053.0" y="1134.0" font-family="Inter,Arial,sans-serif" font-size="10" fill="#344054" text-anchor="middle" font-weight="600"></text>
+<circle cx="1040" cy="1144" r="4" fill="#667085"/>
+<circle cx="1066" cy="1144" r="4" fill="#667085"/>
+<line x1="988" y1="1170" x2="1066" y2="1170" stroke="#667085" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="1012.0" y="1164.0" width="30" height="12" rx="4" fill="#f4d6a0" stroke="#8a6d3b" stroke-width="1.2"/>
+<text x="1027.0" y="1160.0" font-family="Inter,Arial,sans-serif" font-size="10" fill="#344054" text-anchor="middle" font-weight="600">220 Ω</text>
+<circle cx="988" cy="1170" r="4" fill="#667085"/>
+<circle cx="1066" cy="1170" r="4" fill="#667085"/>
+<line x1="936" y1="1196" x2="1066" y2="1196" stroke="#667085" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="986.0" y="1190.0" width="30" height="12" rx="4" fill="#f4d6a0" stroke="#8a6d3b" stroke-width="1.2"/>
+<text x="1001.0" y="1186.0" font-family="Inter,Arial,sans-serif" font-size="10" fill="#344054" text-anchor="middle" font-weight="600"></text>
+<circle cx="936" cy="1196" r="4" fill="#667085"/>
+<circle cx="1066" cy="1196" r="4" fill="#667085"/>
+<path d="M1066 1092 C1066 1058 780 1084 780 1118" stroke="#1d2939" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+<circle cx="1066" cy="1092" r="4.5" fill="#1d2939"/>
+<circle cx="780" cy="1118" r="4.5" fill="#1d2939"/>
+<text x="1096" y="1070" font-family="Inter,Arial,sans-serif" font-size="10" fill="#1d2939" text-anchor="middle" font-weight="700">GND jumper</text>
+<text x="30" y="1320" font-family="Inter,Arial,sans-serif" font-size="14" fill="#101828" text-anchor="start" font-weight="700">Board 2 columns / Spalten</text>
+<text x="30" y="1344" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">Top: column 1 = 3V3 bus · 2 = 5V bus · 3 = GND bus. Bottom: 14 = SDA bus · 15 = SCL bus (each bus: 1 wire from the SuperMini in, sensor wires out)</text>
+<text x="30" y="1366" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">bottom 1 = GND bus 2 · 2 = ECHO in → R1 1k → 4 = divider middle → GPIO7, and R2 2k → GND · 6/8/10 = LED + (long leg) from GPIO0/1/20</text>
+<text x="30" y="1388" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">bottom 7/9/11 = LED − (short leg) → 220 Ω → column 12 · column 12 → GND jumper → GND bus 2 (bottom 1). GPIO2/8/9 stay unconnected (strapping pins, HW-7)</text>
+<text x="30" y="1410" font-family="Inter,Arial,sans-serif" font-size="13" fill="#344054" text-anchor="start" font-weight="400">Sensors plug into the buses with male-female jumpers. Measure GPIO7 ≤ 3.4 V and 3V3 / 5V buses before connecting the sensors (TC-18).</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozZjc4ZTcxMC1iY2M0LTRmM2EtODBhMy00MTJkZjEzZDc3MTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaC+p1hjjx6F0pT/x5Tpr4tYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ZmRhMDZkMi04MTI0LTRlNTYtYTljNi00ZDUxNTUxOGExYWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoKQ6oFitKRvuScmJFO7PX6wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggoBvGHrxnF7EY/ZqUtycG19eOu4w+bcqH++dz0ESW+GmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaA3UzEZZ67jpyToHXA8ieQUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCC51qs1awjLUXFtl5Wy0nUds6LFMKZ9PpKWpJ/CjXxtfWRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAQSZZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNmNzhlNzEwLWJjYzQtNGYzYS04MGEzLTQxMmRmMTNkNzcxNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjlmODZhODU0LTgyODYtNGFiZi05M2QwLTkwM2MyYWEyYzAzM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCgG8YevGcXsRj9mpS3JwbX1467jD5tyof753PQRJb4aaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggv9eGPRI2z/3LKQDpR5xu5l0GCpFjTkTivBgmORlnnXCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg3Vgx5w7Zh0U1YtY1l1zXWh+F38oFwWj8BsNIaerG9TJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCbSIaWn9BiLyWZIjCprwjT/Vzs8YBDH7UEZKnsdk+lFr8ObMwO4YaylOEziqaQddeg8sPYepPOJWfXrvUI567I=</c2pa:manifest></metadata></svg>
