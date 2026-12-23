@@ -1,5 +1,8 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,3 +23,35 @@ jobs:
         with:
           name: traceability
           path: build/traceability.csv
+
+  # Publishes the ALM tool with the latest test results to GitHub Pages.
+  # Needs Settings -> Pages -> Source: "GitHub Actions" (one-time).
+  pages:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: traceability
+          path: build
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp tools/alm/index.html _site/index.html
+          cp build/traceability.csv _site/traceability.csv
+          cp docs/wiring.svg _site/wiring.svg
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
