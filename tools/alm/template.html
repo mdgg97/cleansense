@@ -109,7 +109,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--co)}
   <div class="tt"><h1>CleanSense</h1><div class="lang" role="group" aria-label="Language"><button id="l-en">EN</button><button id="l-de">DE</button></div></div>
   <p class="sub" data-i="sub"></p>
   <div class="meta"><span>Baseline <b>BL-0.1</b> · 16.12.2026</span><span>ESP32-C3 SuperMini · MicroPython</span><span data-i="team"></span></div>
-  <nav id="nav"><a href="#overview" data-i="n1"></a><a href="#reqs" data-i="n2"></a><a href="#trace" data-i="n3"></a><a href="#lifecycle" data-i="n4"></a><a href="#sim" data-i="n5"></a></nav>
+  <nav id="nav"><a href="#overview" data-i="n1"></a><a href="#reqs" data-i="n2"></a><a href="#trace" data-i="n3"></a><a href="#lifecycle" data-i="n4"></a><a href="#sim" data-i="n5"></a><a href="#github" data-i="n6"></a></nav>
 </div></header>
 <main>
 <section id="v-overview" class="view">
@@ -181,6 +181,18 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--co)}
     <div class="btns" style="margin-bottom:12px"><button class="pri" id="runall" data-i="run"></button><button id="inject" data-i="inj"></button></div>
     <div class="scroll"><table class="stack" id="res"><thead></thead><tbody></tbody></table></div></div></div>
 </section>
+<section id="v-github" class="view">
+  <div class="band"><div class="wrap"><h2 data-i="g0"></h2><p class="muted" style="max-width:80ch" data-i="g0p"></p>
+    <div class="btns" style="margin:10px 0"><button id="ghref" data-i="ghr"></button> <a id="ghrepo" class="lk" target="_blank" rel="noopener"></a></div>
+    <div id="ghst" class="muted" aria-live="polite"></div>
+    <div class="grid" id="ghkpi"></div></div></div>
+  <div class="band pale"><div class="wrap"><h2 data-i="g1"></h2><p class="muted" data-i="g1p"></p><div id="ghms"></div></div></div>
+  <div class="band"><div class="wrap"><h2 data-i="g2"></h2>
+    <div class="tools"><select id="ghsp" aria-label="Sprint"></select><select id="ghstate" aria-label="State"></select></div>
+    <div class="scroll"><table class="stack" id="ghis"><thead></thead><tbody></tbody></table></div></div></div>
+  <div class="band pale"><div class="wrap"><h2 data-i="g3"></h2><p class="muted" data-i="g3p"></p>
+    <div class="scroll"><table class="stack" id="ghci"><thead></thead><tbody></tbody></table></div></div></div>
+</section>
 </main>
 <script id="reqdata" type="application/json">__REQ__</script>
 <script>
@@ -192,7 +204,7 @@ let L=store.get('swalm-lang','en');
 
 const T={en:{
  sub:'Three-person ESP32-C3 project: touchless usage detection, gesture-based temperature selection and a drain blockage alarm. Requirements, traceability, lifecycle and a live simulation in one place.',
- team:'Team: Test Engineer · Developer · QA Engineer',n1:'Overview',n2:'Requirements',n3:'Traceability',n4:'Lifecycle',n5:'Simulation',
+ team:'Team: Test Engineer · Developer · QA Engineer',n1:'Overview',n2:'Requirements',n3:'Traceability',n4:'Lifecycle',n5:'Simulation',n6:'GitHub',
  o1:'Three sensors, one board, one event stream',o1p:'Each person owns one firmware module. A module reads its sensor, filters, decides with a state machine and sends a line <mod>;<seq>;<event>;<value> over USB serial. On the PC a test tool reads and checks the events. It is a small model of a sensor → gateway → cloud chain.',
  o2:'Who owns what',o3:'Wiring',o4:'Bill of materials (Berrybase)',o4p:'29.41 € + 4.95 € shipping = 34.36 €, about 11.45 € per person. PIR chosen because the IR obstacle module was out of stock (CR-001).',
  o5:'How to read this tool',r1:'Modules',r2:'Status, owner and comments are stored in this browser only. Copy the CSV to share it with the team.',csv:'Copy CSV',reset:'Reset changes',
@@ -234,7 +246,7 @@ const T={en:{
  bl:'<p><span class="tag t-Approved">BL-0.1</span> 16.12.2026 · STK, SYS, HW approved</p><p><span class="tag t-Review">CR-001</span> IR obstacle module out of stock → HC-SR501 PIR. Impact: HW-5, SYS-3, TC-05 (suspect, run again).</p><p><span class="tag t-Review">CR-002</span> GPIO2 is a strapping pin → red LED moved to GPIO20. Impact: HW-6, HW-7, TC-18.</p><p class="muted">Next baseline: BL-0.2 at the end of S2 (software requirements approved).</p>'
 },de:{
  sub:'ESP32-C3-Projekt für drei Personen: berührungslose Nutzungserkennung, Temperaturwahl per Geste und ein Alarm bei Abflussverstopfung. Anforderungen, Traceability, Lebenszyklus und eine Live-Simulation an einem Ort.',
- team:'Team: Testingenieur · Entwickler · QA-Ingenieur',n1:'Überblick',n2:'Anforderungen',n3:'Traceability',n4:'Lebenszyklus',n5:'Simulation',
+ team:'Team: Testingenieur · Entwickler · QA-Ingenieur',n1:'Überblick',n2:'Anforderungen',n3:'Traceability',n4:'Lebenszyklus',n5:'Simulation',n6:'GitHub',
  o1:'Drei Sensoren, ein Board, ein Ereignisstrom',o1p:'Jede Person verantwortet ein Firmware-Modul. Ein Modul liest seinen Sensor, filtert, entscheidet mit einem Zustandsautomaten und sendet eine Zeile <mod>;<seq>;<event>;<value> über USB-Seriell. Am PC liest und prüft ein Testwerkzeug die Ereignisse. Ein kleines Modell der Kette Sensor → Gateway → Cloud.',
  o2:'Wer verantwortet was',o3:'Verdrahtung',o4:'Stückliste (Berrybase)',o4p:'29,41 € + 4,95 € Versand = 34,36 €, ca. 11,45 € pro Person. PIR gewählt, weil das IR-Hindernismodul nicht lieferbar war (CR-001).',
  o5:'So liest man dieses Werkzeug',r1:'Module',r2:'Status, Verantwortliche und Kommentare werden nur in diesem Browser gespeichert. CSV kopieren, um sie mit dem Team zu teilen.',csv:'CSV kopieren',reset:'Änderungen zurücksetzen',
@@ -275,6 +287,21 @@ const T={en:{
  dod:['Code auf GitHub, Anforderungs-ID in der Commit-Nachricht','Mindestens ein verlinkter Test, grün in der CI','Von einem anderen Teammitglied reviewt','Kein sleep() in Modulen, poll() unter 30 ms','Anforderungsstatus auf Implemented / Verified gesetzt'],
  bl:'<p><span class="tag t-Approved">BL-0.1</span> 16.12.2026 · STK, SYS, HW freigegeben</p><p><span class="tag t-Review">CR-001</span> IR-Hindernismodul nicht lieferbar → HC-SR501 PIR. Betroffen: HW-5, SYS-3, TC-05 (suspect, erneut ausführen).</p><p><span class="tag t-Review">CR-002</span> GPIO2 ist ein Strapping-Pin → rote LED auf GPIO20 verlegt. Betroffen: HW-6, HW-7, TC-18.</p><p class="muted">Nächste Baseline: BL-0.2 am Ende von S2 (Softwareanforderungen freigegeben).</p>'
 }};
+const GT={en:{g0:'Live project status from GitHub',g0p:'Read live from the public GitHub repository: sprint milestones, issues and the latest CI run. Requirement IDs written in an issue (for example SWA-1) link the issue to the requirement. Test results come from the traceability.csv that CI publishes with this page.',
+ ghr:'Refresh',load:'Loading from GitHub…',err:'GitHub could not be reached (offline, opened as a local file, or rate limit). The rest of the tool still works.',upd:d=>'Updated '+d,
+ k1:'Open issues',k2:'Closed issues',k3:'Requirements with an issue',k4:'Latest CI run on main',k5:'Automated tests passed',
+ g1:'Sprint progress',g1p:'Closed issues per milestone. A sprint is done when all its cards are closed.',due:'due',
+ g2:'Issues',allSp:'All sprints',allSt:'Open and closed',open:'open',closed:'closed',gh:['#','Title','Sprint','State','Assignee','Requirements'],nob:'No issue matches the filter.',
+ g3:'Automated tests from CI',g3p:'Each pytest test names the requirements it verifies. These results come from the last CI run that published this page.',ch:['Test','Requirements','Result'],noci:'No CI results here. They appear on the published page (GitHub Pages) after the next push to main.',
+ iss:'GitHub issues',ci:'CI tests',noiss:'No issue names this requirement yet.',cicov:(a,b)=>`${a} of ${b} requirements are verified by a passing automated test in CI`},
+de:{g0:'Live-Projektstand aus GitHub',g0p:'Live aus dem öffentlichen GitHub-Repository gelesen: Sprint-Meilensteine, Issues und der letzte CI-Lauf. Anforderungs-IDs in einem Issue (zum Beispiel SWA-1) verknüpfen das Issue mit der Anforderung. Testergebnisse stammen aus der traceability.csv, die die CI mit dieser Seite veröffentlicht.',
+ ghr:'Aktualisieren',load:'Lade von GitHub…',err:'GitHub ist nicht erreichbar (offline, als lokale Datei geöffnet oder Ratenlimit). Der Rest des Werkzeugs funktioniert weiter.',upd:d=>'Aktualisiert '+d,
+ k1:'Offene Issues',k2:'Geschlossene Issues',k3:'Anforderungen mit Issue',k4:'Letzter CI-Lauf auf main',k5:'Automatisierte Tests bestanden',
+ g1:'Sprintfortschritt',g1p:'Geschlossene Issues je Meilenstein. Ein Sprint ist fertig, wenn alle Karten geschlossen sind.',due:'fällig',
+ g2:'Issues',allSp:'Alle Sprints',allSt:'Offen und geschlossen',open:'offen',closed:'geschlossen',gh:['#','Titel','Sprint','Status','Zuständig','Anforderungen'],nob:'Kein Issue passt zum Filter.',
+ g3:'Automatisierte Tests aus der CI',g3p:'Jeder pytest-Test nennt die Anforderungen, die er prüft. Die Ergebnisse stammen aus dem letzten CI-Lauf, der diese Seite veröffentlicht hat.',ch:['Test','Anforderungen','Ergebnis'],noci:'Hier keine CI-Ergebnisse. Sie erscheinen auf der veröffentlichten Seite (GitHub Pages) nach dem nächsten Push auf main.',
+ iss:'GitHub-Issues',ci:'CI-Tests',noiss:'Noch kein Issue nennt diese Anforderung.',cicov:(a,b)=>`${a} von ${b} Anforderungen sind durch einen bestandenen automatisierten Test in der CI verifiziert`}};
+for(const l of['en','de'])Object.assign(T[l],GT[l]);
 const t=k=>T[L][k];
 const OWN={TE:{en:'Test Engineer',de:'Testingenieur'},DEV:{en:'Developer',de:'Entwickler'},QA:{en:'QA Engineer',de:'QA-Ingenieur'},Team:{en:'Team',de:'Team'}};
 
@@ -298,12 +325,12 @@ function applyLang(){document.documentElement.lang=L;$('#l-en').setAttribute('ar
  $('#pause').textContent=sim.paused?t('resume'):t('pause');$('#inject').textContent=injected?t('injon'):t('inj');
  renderOverview();renderReqs();renderTrace();renderLife();renderRes();updRun()}
 $('#l-en').onclick=()=>{L='en';store.set('swalm-lang',L);applyLang()};$('#l-de').onclick=()=>{L='de';store.set('swalm-lang',L);applyLang()};
-const VIEWS=['overview','reqs','trace','lifecycle','sim'];
+const VIEWS=['overview','reqs','trace','lifecycle','sim','github'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:(BY[h]?'reqs':'overview');
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(BY[h]){cur=BY[h].mod;sel=h;renderReqs();setTimeout(()=>$('#det').scrollIntoView({block:'nearest'}),0)}
- if(v==='trace')renderTrace();if(v==='lifecycle')renderLife()}
+ if(v==='trace')renderTrace();if(v==='lifecycle')renderLife();if(v==='github')ghLoad(false)}
 addEventListener('hashchange',route);
 
 /* ---------- overview ---------- */
@@ -339,6 +366,8 @@ function renderDet(){const o=BY[sel],d=$('#det');
  <dt><label for="eow">${t('own')}</label></dt><dd><select id="eow">${Object.keys(OWN).map(k=>`<option value="${k}"${k===val(o,'own')?' selected':''}>${OWN[k][L]}</option>`).join('')}</select></dd>
  <dt>${t('outl')}</dt><dd>${o.links.map(lk).join('')||`<span class="muted">${t('top')}</span>`}</dd>
  <dt>${t('inl')}</dt><dd>${(IN[o.id]||[]).map(lk).join('')||`<span class="muted">${t('gap')}</span>`}</dd>
+ <dt>${t('iss')}</dt><dd>${(GH.byReq[o.id]||[]).map(i=>`<a class="lk" href="${esc(i.html_url)}" target="_blank" rel="noopener">#${i.number}</a> <span class="${i.state==='closed'?'pass':'na'}">${t(i.state)}</span>`).join(' ')||`<span class="muted">${GH.ok?t('noiss'):'–'}</span>`}</dd>
+ ${(CI.byReq[o.id]||[]).length?`<dt>${t('ci')}</dt><dd>${CI.byReq[o.id].map(x=>`<span class="${x.result==='passed'?'pass':'fail'}">${x.result==='passed'?'✓':'✗'}</span> <code>${esc(x.test)}</code>`).join('<br>')}</dd>`:''}
  ${r?`<dt>${t('sim')}</dt><dd class="${r.ok?'pass':'fail'}">${r.ok?t('pass'):t('fail')}: ${esc(r.msg)}</dd>`:''}</dl>
  <h3>${t('disc')}</h3>${cms.map(c=>`<div class="cm"><b>${esc(OWN[c.w]?.[L]||c.w)}</b> <span class="muted">${esc(c.d)}</span><br>${esc(c.t)}</div>`).join('')||`<p class="muted">${t('noc')}</p>`}
  <form id="cf" class="tools"><select id="cw" aria-label="${t('own')}">${['TE','DEV','QA'].map(k=>`<option value="${k}">${OWN[k][L]}</option>`).join('')}</select><input type="text" id="ct" placeholder="${t('cph')}" aria-label="${t('cph')}"><button>${t('addc')}</button></form>`;
@@ -361,6 +390,7 @@ function renderTrace(){
  const req=O.filter(o=>o.mod!=='TC'),lc=req.filter(o=>(IN[o.id]||[]).length).length;
  $('#covh').textContent=t('covh')(lc,req.length);
  $('#cov').innerHTML=cov.map(c=>`<div class="bar"><span>${c[0]}</span><i><b style="width:${c[2]?c[1]/c[2]*100:0}%"></b></i><span>${c[1]}/${c[2]}</span></div>`).join('');
+ if(CI.rows.length){const v=req.filter(o=>(CI.byReq[o.id]||[]).some(x=>x.result==='passed')).length;$('#cov').insertAdjacentHTML('beforeend',`<p class="pass">${t('cicov')(v,req.length)}</p>`)}
  const sys=O.filter(o=>o.mod==='SYS'),tcs=O.filter(o=>o.mod==='TC');
  $('#mx').innerHTML=`<tr><th></th>${tcs.map(x=>`<th><a href="#${x.id}">${x.id.slice(3)}</a></th>`).join('')}</tr>`+sys.map(s=>`<tr><th class="r"><a href="#${s.id}">${s.id}</a></th>${tcs.map(x=>{if(!x.links.includes(s.id))return'<td></td>';const r=results[x.id];return`<td><span class="dot${r?(r.ok?' p':' f'):''}" title="${x.id} → ${s.id}"></span></td>`}).join('')}</tr>`).join('');
  $('#fmh').innerHTML=`<tr>${t('fmh').map(c=>`<th>${c}</th>`).join('')}</tr>`;
@@ -480,7 +510,48 @@ $('#runall').onclick=()=>{results={};for(const[id,f]of Object.entries(TESTS)){le
  results['TC-19']={ok:true,msg:'33.96 € ≤ 35 €'};store.set('swalm-results-v2',results);renderRes();updRun();renderReqs()};
 $('#inject').onclick=e=>{injected=!injected;e.target.classList.toggle('pri',injected);e.target.textContent=injected?t('injon'):t('inj')};
 
-applyLang();route();requestAnimationFrame(loop);
+/* ---------- GitHub (live) ---------- */
+const REPO=new URLSearchParams(location.search).get('repo')||'mdgg97/cleansense';
+const GH={ok:false,ms:[],is:[],run:null,byReq:{},at:null},CI={rows:[],byReq:{}};
+const RID=new RegExp('\\b('+O.map(o=>o.id.replace('-','\\-')).sort((a,b)=>b.length-a.length).join('|')+')\\b','g');
+const reqsOf=i=>[...new Set(((i.title||'')+' '+(i.body||'')).match(RID)||[])];
+async function ghLoad(force){
+ if(GH.at&&!force){renderGH();return}
+ $('#ghst').textContent=t('load');
+ try{
+  const cached=!force&&JSON.parse(sessionStorage.getItem('cs-gh')||'null');
+  let d=cached&&Date.now()-cached.at<300000?cached:null;
+  if(!d){const api=p=>fetch('https://api.github.com/repos/'+REPO+p,{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+   const[ms,is,runs]=await Promise.all([api('/milestones?state=all&per_page=100'),api('/issues?state=all&per_page=100'),api('/actions/runs?branch=main&per_page=1').catch(()=>({workflow_runs:[]}))]);
+   d={at:Date.now(),ms,is:is.filter(i=>!i.pull_request),run:runs.workflow_runs[0]||null};try{sessionStorage.setItem('cs-gh',JSON.stringify(d))}catch(e){}}
+  Object.assign(GH,d,{ok:true,byReq:{}});GH.is.forEach(i=>reqsOf(i).forEach(id=>(GH.byReq[id]=GH.byReq[id]||[]).push(i)));
+ }catch(e){GH.ok=false;GH.at=Date.now()}
+ renderGH();renderReqs()}
+async function ciLoad(){try{const r=await fetch('traceability.csv',{cache:'no-store'});if(!r.ok)return;const lines=(await r.text()).trim().split(/\r?\n/).slice(1);
+ CI.rows=lines.map(l=>{const a=l.indexOf(','),b=l.lastIndexOf(',');return{test:l.slice(0,a),reqs:l.slice(a+1,b).split(/\s+/).filter(Boolean),result:l.slice(b+1)}});
+ CI.byReq={};CI.rows.forEach(x=>x.reqs.forEach(id=>(CI.byReq[id]=CI.byReq[id]||[]).push(x)));renderGH();renderTrace();renderReqs()}catch(e){}}
+function renderGH(){
+ $('#ghrepo').href='https://github.com/'+REPO;$('#ghrepo').textContent='github.com/'+REPO;
+ const kpi=(a,b)=>`<div class="card"><p class="muted">${a}</p><p style="font-size:28px;font-weight:700;margin:0">${b}</p></div>`;
+ const pass=CI.rows.filter(x=>x.result==='passed').length;
+ if(!GH.ok){$('#ghst').textContent=GH.at?t('err'):'';}else $('#ghst').textContent=t('upd')(new Date(GH.at).toLocaleString(L));
+ const run=GH.run;
+ $('#ghkpi').innerHTML=GH.ok?kpi(t('k1'),GH.is.filter(i=>i.state==='open').length)+kpi(t('k2'),GH.is.filter(i=>i.state==='closed').length)+kpi(t('k3'),Object.keys(GH.byReq).length+' / '+O.filter(o=>o.mod!=='TC').length)
+  +kpi(t('k4'),run?`<a class="lk ${run.conclusion==='success'?'pass':run.conclusion?'fail':'na'}" href="${esc(run.html_url)}" target="_blank" rel="noopener">${esc(run.conclusion||run.status)}</a>`:'–')
+  +(CI.rows.length?kpi(t('k5'),pass+' / '+CI.rows.length):''):(CI.rows.length?kpi(t('k5'),pass+' / '+CI.rows.length):'');
+ const ms=[...GH.ms].sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
+ $('#ghms').innerHTML=ms.map(m=>{const n=m.open_issues+m.closed_issues;return`<div class="bar"><span><a class="lk" href="${esc(m.html_url)}" target="_blank" rel="noopener">${esc(m.title)}</a> <span class="muted">${t('due')} ${m.due_on?new Date(m.due_on).toLocaleDateString(L):'–'}</span></span><i><b style="width:${n?m.closed_issues/n*100:0}%"></b></i><span>${m.closed_issues}/${n}</span></div>`}).join('')||`<p class="muted">–</p>`;
+ const sp=$('#ghsp').value,st=$('#ghstate').value;
+ $('#ghsp').innerHTML=`<option value="">${t('allSp')}</option>`+ms.map(m=>`<option${m.title===sp?' selected':''}>${esc(m.title)}</option>`).join('');
+ $('#ghstate').innerHTML=['',['open'],['closed']].map(x=>`<option value="${x}"${String(x)===st?' selected':''}>${x?t(x[0]):t('allSt')}</option>`).join('');
+ $('#ghis thead').innerHTML=`<tr>${t('gh').map(c=>`<th>${c}</th>`).join('')}</tr>`;
+ const list=GH.is.filter(i=>(!sp||i.milestone?.title===sp)&&(!st||i.state===st)).sort((a,b)=>(a.milestone?.title||'').localeCompare(b.milestone?.title||'',undefined,{numeric:true})||a.number-b.number);
+ $('#ghis tbody').innerHTML=list.map(i=>`<tr><td><a class="lk" href="${esc(i.html_url)}" target="_blank" rel="noopener">#${i.number}</a></td><td>${esc(i.title)}</td><td>${esc(i.milestone?.title||'–')}</td><td class="${i.state==='closed'?'pass':'na'}">${t(i.state)}</td><td>${esc((i.assignees||[]).map(a=>a.login).join(', ')||'–')}</td><td>${reqsOf(i).map(lk).join('')}</td></tr>`).join('')||`<tr><td colspan="6" class="muted">${GH.ok?t('nob'):'–'}</td></tr>`;
+ $('#ghci thead').innerHTML=`<tr>${t('ch').map(c=>`<th>${c}</th>`).join('')}</tr>`;
+ $('#ghci tbody').innerHTML=CI.rows.map(x=>`<tr><td><code>${esc(x.test)}</code></td><td>${x.reqs.filter(id=>BY[id]).map(lk).join('')}</td><td class="${x.result==='passed'?'pass':'fail'}">${esc(x.result)}</td></tr>`).join('')||`<tr><td colspan="3" class="muted">${t('noci')}</td></tr>`}
+$('#ghref').onclick=()=>ghLoad(true);['#ghsp','#ghstate'].forEach(s=>$(s).addEventListener('input',renderGH));
+const _al=applyLang;applyLang=function(){_al();renderGH()};
+applyLang();route();requestAnimationFrame(loop);ciLoad();if(location.protocol.startsWith('http'))ghLoad(false);
 }
 </script>
 </body>
