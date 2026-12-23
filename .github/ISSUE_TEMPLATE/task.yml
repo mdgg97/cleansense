@@ -1,0 +1,14 @@
+name: Task / Aufgabe
+description: A backlog item for one sprint
+labels: [task]
+body:
+  - type: input
+    id: reqs
+    attributes: {label: "Requirements / Anforderungen", placeholder: "SWA-3, SWA-5"}
+  - type: textarea
+    id: what
+    attributes: {label: "What is done when this is closed? / Was ist danach fertig?"}
+    validations: {required: true}
+  - type: dropdown
+    id: role
+    attributes: {label: Owner role, options: [TE, DEV, QA, Team]}

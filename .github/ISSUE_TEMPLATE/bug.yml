@@ -1,0 +1,21 @@
+name: Bug / Fehler
+description: Something does not behave as the requirement says
+labels: [bug]
+body:
+  - type: input
+    id: req
+    attributes: {label: "Violated requirement / Verletzte Anforderung", placeholder: "SWC-4"}
+  - type: textarea
+    id: steps
+    attributes: {label: "Steps to reproduce / Schritte", placeholder: "1. ...\n2. ..."}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: "Expected vs. actual / Erwartet vs. tatsächlich"}
+    validations: {required: true}
+  - type: dropdown
+    id: env
+    attributes: {label: Where, options: ["SIL (pytest)", "HIL (real board)"]}
+  - type: textarea
+    id: log
+    attributes: {label: "Serial log / Log", render: text}

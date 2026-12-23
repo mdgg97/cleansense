@@ -1,0 +1,19 @@
+name: Change request (CR)
+description: Change an approved requirement
+labels: [change-request]
+body:
+  - type: input
+    id: req
+    attributes: {label: "Requirement(s)", placeholder: "HW-6"}
+    validations: {required: true}
+  - type: textarea
+    id: change
+    attributes: {label: "Old text → new text / Alt → neu"}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: "Reason / Begründung"}
+    validations: {required: true}
+  - type: textarea
+    id: impact
+    attributes: {label: "Impact: code, tests to re-run (suspect links) / Auswirkung"}
